@@ -34,9 +34,9 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var
 .auth{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(180deg,var(--pink),var(--blush))}
 .box{width:min(420px,100%);background:#fff;border-radius:26px;padding:28px 24px;display:grid;gap:14px;box-shadow:0 10px 40px #1a141410}
 .box h1{font-size:30px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--greige);border-radius:999px;padding:4px}
-.tabs button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:600}
-.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 4px #0001}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.gbtn:hover{border-color:var(--ink)}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw{position:relative}
 .pw input{width:100%;padding-right:64px!important}
 .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;border:0;background:none;color:var(--soft);font-weight:600}
@@ -101,23 +101,17 @@ dialog::backdrop{background:#f1e9e3cc}
 <div class="box">
 <a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a>
 <h1 id="authTitle">Admin login</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tLogin" aria-selected="true">Log in</button><button role="tab" id="tSetup" aria-selected="false">First-time setup</button></div>
+
+<button type="button" class="gbtn" id="gBtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<div class="or"><span>or use your phone number</span></div>
 <form id="loginF" class="box" style="padding:0;box-shadow:none">
 <label class="f">WhatsApp number<input id="lPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+234 80X XXX XXXX" required></label>
 <label class="f">Password<span class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" data-eye="lPass">Show</button></span></label>
 <p class="msg" id="lMsg" aria-live="polite"></p>
 <button class="btn" id="lBtn">Log in</button>
-<p class="small" style="margin:0">Forgot your password? Ask your web developer to reset it.</p>
+<p class="small" style="margin:0">Forgot your password? Continue with Google, then use <b>Change password</b>.</p>
 </form>
-<form id="setupF" class="box" style="padding:0;box-shadow:none" hidden>
-<p class="small" style="margin:0">Use this once to create your password. You need the setup code from your web developer.</p>
-<label class="f">WhatsApp number<input id="sPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+234 80X XXX XXXX" required></label>
-<label class="f">Setup code<input id="sCode" autocomplete="one-time-code" required></label>
-<label class="f">New password <span class="small">at least 8 characters</span><span class="pw"><input id="sPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-eye="sPass">Show</button></span></label>
-<label class="f">Repeat password<input id="sPass2" type="password" autocomplete="new-password" required></label>
-<p class="msg" id="sMsg" aria-live="polite"></p>
-<button class="btn" id="sBtn">Create my login</button>
-</form>
+
 </div>
 </section>
 
@@ -154,7 +148,7 @@ dialog::backdrop{background:#f1e9e3cc}
 
 <dialog id="cf"><div class="ed"><h2>Delete this product?</h2><p id="cfT" style="margin:0;font-weight:600"></p><p class="small" style="margin:0">It and all its photos are removed from the store for good.</p><p class="msg" id="cfMsg"></p><div class="acts"><button class="btn red" id="cfYes">Delete</button><button class="btn ghost" data-close>Keep it</button></div></div></dialog>
 
-<dialog id="pw"><form class="ed" id="pwF"><button type="button" class="x" data-close aria-label="Close">✕</button><h2>Change password</h2><label class="f">New password <span class="small">at least 8 characters</span><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label><label class="f">Repeat new password<input id="pw2" type="password" autocomplete="new-password" required></label><p class="msg" id="pwMsg" aria-live="polite"></p><div class="acts"><button class="btn" id="pwSave">Save password</button></div></form></dialog>
+<dialog id="pw"><form class="ed" id="pwF"><button type="button" class="x" data-close aria-label="Close">✕</button><h2>Change password</h2><p class="small" style="margin:0">This is the password you use with your WhatsApp number.</p><label class="f">New password <span class="small">at least 8 characters</span><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label><label class="f">Repeat new password<input id="pw2" type="password" autocomplete="new-password" required></label><p class="msg" id="pwMsg" aria-live="polite"></p><div class="acts"><button class="btn" id="pwSave">Save password</button></div></form></dialog>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -178,23 +172,17 @@ const sb=window.supabase&&C.SUPABASE_URL&&!/YOUR_/.test(C.SUPABASE_URL)?window.s
 if(C.STORE_URL&&/^https:\/\//.test(C.STORE_URL)){$("#storeLink").href=C.STORE_URL;$("#storeLink").hidden=false}
 
 /* ---- auth ---- */
-const tab=w=>{const s=w==="setup";$("#tLogin").setAttribute("aria-selected",!s);$("#tSetup").setAttribute("aria-selected",s);$("#loginF").hidden=s;$("#setupF").hidden=!s;$("#authTitle").textContent=s?"Set up your login":"Admin login"};
-$("#tLogin").onclick=()=>tab("login");$("#tSetup").onclick=()=>tab("setup");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=$("#"+b.dataset.eye);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide"});
 
 async function enter(){
 const {data}=await sb.rpc("is_admin");
-if(data!==true){await sb.auth.signOut();$("#lMsg").textContent="This login doesn't have admin access.";return}
+if(data!==true){await sb.auth.signOut();$("#lMsg").textContent="This account doesn't have admin access.";return}
 $("#authView").hidden=true;$("#appView").hidden=false;loadProducts();
 }
 $("#loginF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#lMsg");m.className="msg";m.textContent="";
 const phone=$("#lPhone").value,pass=$("#lPass").value;if(phone.replace(/\D/g,"").length<10){m.textContent="Enter your full WhatsApp number.";return}
 $("#lBtn").disabled=true;try{const {error}=await sb.auth.signInWithPassword({email:phoneEmail(phone),password:pass});if(error)throw error;$("#lPass").value="";await enter()}catch(err){m.textContent=friendly(err)}finally{$("#lBtn").disabled=false}});
-$("#setupF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#sMsg");m.className="msg";
-const phone=$("#sPhone").value,code=$("#sCode").value.trim(),p1=$("#sPass").value,p2=$("#sPass2").value;
-if(p1.length<8){m.textContent="Password must be at least 8 characters.";return}if(p1!==p2){m.textContent="The two passwords don't match.";return}
-$("#sBtn").disabled=true;try{const {error}=await sb.rpc("setup_admin",{p_phone:phone,p_code:code,p_password:p1});if(error)throw error;
-const r=await sb.auth.signInWithPassword({email:phoneEmail(phone),password:p1});if(r.error)throw r.error;$("#sPass").value=$("#sPass2").value="";toast("Your login is ready");await enter()}catch(err){m.textContent=friendly(err)}finally{$("#sBtn").disabled=false}});
+$("#gBtn").onclick=async()=>{if(!sb)return;$("#lMsg").textContent="";const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)$("#lMsg").textContent=/provider is not enabled|Unsupported provider/i.test(error.message)?"Google sign-in isn't switched on yet. Use your phone number for now.":friendly(error)};
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 /* ---- products ---- */
@@ -277,7 +265,7 @@ try{const {error}=await sb.from("products").delete().eq("id",x.id);if(error)thro
 $("#pwBtn").onclick=()=>{$("#pw1").value=$("#pw2").value="";$("#pwMsg").textContent="";$("#pw").showModal()};
 $("#pwF").addEventListener("submit",async e=>{e.preventDefault();const m=$("#pwMsg");m.className="msg";const a=$("#pw1").value,b=$("#pw2").value;
 if(a.length<8){m.textContent="At least 8 characters, please.";return}if(a!==b){m.textContent="The two passwords don't match.";return}
-$("#pwSave").disabled=true;const {error}=await sb.auth.updateUser({password:a});$("#pwSave").disabled=false;if(error){m.textContent=friendly(error);return}$("#pw").close();toast("Password changed")});
+$("#pwSave").disabled=true;const {error}=await sb.rpc("admin_set_phone_password",{p_password:a});$("#pwSave").disabled=false;if(error){m.textContent=friendly(error);return}$("#pw").close();toast("Password changed")});
 document.querySelectorAll("dialog").forEach(dl=>dl.addEventListener("click",e=>{if(e.target===dl&&dl.id!=="ed")dl.close()}));
 
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)enter()});

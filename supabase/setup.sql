@@ -144,3 +144,29 @@ revoke all on function public.block_public_signups() from public, anon, authenti
 -- Add the owner (run once, with her number and a setup code you give her):
 -- insert into public.admins (email, setup_code_hash)
 -- values (public.phone_login_email('+234 80X XXX XXXX'), extensions.crypt('SETUP-CODE', extensions.gen_salt('bf')));
+-- Allow sign-ups only for addresses on the admin list (used by Google sign-in)
+create or replace function public.block_public_signups()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if coalesce(current_setting('app.admin_setup', true), '') = 'on'
+     or exists (select 1 from public.admins where email = lower(new.email)) then
+    return new;
+  end if;
+  raise exception 'Sign-ups are closed';
+end $$;
+
+-- Her Google account may sign in to the admin site
+insert into public.admins (email) values ('ceohopethomas@gmail.com') on conflict (email) do nothing;
+
+-- A signed-in admin can set a new password for the phone login
+create or replace function public.admin_set_phone_password(p_password text)
+returns text language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then raise exception 'Not allowed'; end if;
+  if char_length(coalesce(p_password, '')) < 8 then raise exception 'Password must be at least 8 characters'; end if;
+  update auth.users set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')), updated_at = now()
+  where email in (select email from public.admins where email like '%@admin.hopesclothes.app');
+  return 'ok';
+end $$;
+revoke all on function public.admin_set_phone_password(text) from public, anon;
+grant execute on function public.admin_set_phone_password(text) to authenticated;

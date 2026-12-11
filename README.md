@@ -28,18 +28,10 @@ and both `config.js` files point at it. Only step 2 below (adding her number) is
 
 Every push to `main` updates the live sites within a minute or two.
 
-## 3. Her first login
-1. Open the admin site → **First-time setup**.
-2. Enter her WhatsApp number, the setup code, and a password she chooses.
-3. From then on: **Log in** with number + password. She can change it under **Change password**.
+## 3. Logging in
+- **WhatsApp number + password**, or **Continue with Google** (ceohopethomas@gmail.com only).
+- Forgot the password? Continue with Google, then **Change password** sets a new one for the phone login.
+- Nobody else can sign in: website sign-ups are blocked, and Google only works for addresses in `public.admins`.
 
-The setup code only works once. Nobody else can create an account: website sign-ups are blocked.
-
-## Resetting a forgotten password
-In Supabase SQL editor (replace the number and set a new setup code):
-```sql
-delete from auth.users where email = public.phone_login_email('+234 80X XXX XXXX');
-update public.admins set setup_code_hash = extensions.crypt('NEW-CODE', extensions.gen_salt('bf'))
-where email = public.phone_login_email('+234 80X XXX XXXX');
-```
-Then she runs **First-time setup** again with the new code. Products are not affected.
+Google sign-in needs a Google OAuth client set up once in Supabase → Authentication → Sign In / Providers → Google,
+with `https://timothy7380.github.io/hopes-clothes/admin/` added under Authentication → URL Configuration → Redirect URLs.
