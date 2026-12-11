@@ -60,7 +60,7 @@ nav a:hover{border-color:var(--berry)}
 .ib b:empty{display:none}
 @media(max-width:860px){nav{display:none}.srch{order:3;max-width:none;flex-basis:100%}}
 </style>
-<div class="promo" aria-label="Store notices"><div><span>Worldwide delivery from Lagos</span><span>Active 24/7 — send your order any time</span><span>Payment before dispatch · no payment on delivery</span><span>New jeans and wears in store</span></div></div>
+<div class="promo" aria-label="Store notices"><div><span>Worldwide delivery from Lagos</span><span>Orders on WhatsApp only: 0807 206 0594</span><span>Payment before dispatch · no payment on delivery</span><span>New jeans and wears in store</span></div></div>
 <header>
 <div class="hd">
 <a class="logo" href="#top">HOPEs<i>&amp;</i>Clothes</a>
@@ -80,7 +80,21 @@ nav a:hover{border-color:var(--berry)}
 .hero p{max-width:46ch;font-size:17px;margin:0 0 26px;color:var(--soft)}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
 .kick{font-weight:600;color:var(--mocha)}
-.hero svg.art{width:100%;height:auto;display:block}
+.show{position:relative;display:grid;place-items:center;padding:16px 0 28px}
+.halo{position:absolute;width:min(112%,560px);aspect-ratio:1;border:1.5px dashed var(--mocha);border-radius:50%;opacity:.45;animation:spin 60s linear infinite}
+.halo::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--coral);top:8%;left:15%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arch{position:relative;width:min(100%,420px);aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--greige);box-shadow:0 30px 60px #9b7e6c40;border:6px solid #fff}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 6s ease}
+.slides img.on{opacity:1;transform:scale(1)}
+.soon{position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--soft);margin:0}
+.tagc{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:calc(100% - 24px);background:#fffffff2;border:0;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px #1a141422;font-weight:500}
+.tagc span{overflow:hidden;text-overflow:ellipsis}.tagc b{color:var(--coral)}
+.orb{position:absolute;right:max(0px,calc(50% - 290px));top:50%;translate:0 -50%;display:grid;gap:12px}
+.orb button{width:64px;height:64px;border-radius:50%;padding:0;border:3px solid #fff;overflow:hidden;background:var(--greige);box-shadow:0 6px 16px #1a141426;transition:transform .3s}
+.orb button img{width:100%;height:100%;object-fit:cover;display:block}
+.orb button[aria-selected=true]{border-color:var(--coral);transform:scale(1.12)}
+@media(max-width:760px){.orb{position:static;translate:none;display:flex;margin-top:14px}.orb button{width:52px;height:52px}.halo{width:min(120%,460px)}}
 .stats{display:flex;gap:24px;margin-top:30px;flex-wrap:wrap;align-items:stretch}
 .stats>div+div{border-left:1.5px solid var(--mocha);padding-left:24px}
 .stats b{display:block;font-family:"Jost",sans-serif;font-size:30px;font-weight:500;color:var(--ink)}
@@ -91,28 +105,16 @@ nav a:hover{border-color:var(--berry)}
 <div class="txt">
 <div class="kick">Online store in Lagos · Worldwide delivery</div>
 <h1>Your jeans and wears shopper</h1>
-<p>Jeans, tops, dresses, swimwear, shoes and bags for women, plus shirts for him. Pick your pieces, choose your size and send your order straight to the store.</p>
+<p>Luxe denim, dungarees, tops, two-piece sets, gowns and shoes. Pick your pieces, choose your size and send your order straight to the store on WhatsApp.</p>
 <div class="acts"><a class="btn" href="#shop" data-nav="All">Shop now</a><a class="btn ghost" href="https://www.instagram.com/hope_s_clothes___/">See us on Instagram</a></div>
 <div class="stats"><div><b>24/7</b>always active</div><div><b>Worldwide</b>delivery</div></div>
 </div>
-<svg class="art" viewBox="0 0 600 520" role="img" aria-label="Illustrated clothing rail with jeans, a pink top and a dress beside shopping bags and heels">
-<defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#f6e8e6"/></linearGradient><linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece3dc"/><stop offset="1" stop-color="#f6f0ea"/></linearGradient></defs>
-<path d="M90 470V200a210 210 0 0 1 420 0v270z" fill="url(#win)"/>
-<path d="M300 -10v480M90 250h420" stroke="#efe2dc" stroke-width="6"/>
-<path d="M90 200a210 210 0 0 1 420 0" fill="none" stroke="#e3cfc6" stroke-width="10"/>
-<rect x="0" y="440" width="600" height="80" fill="url(#flr)"/>
-<rect x="96" y="96" width="408" height="10" rx="5" fill="#9b7e6c"/>
-<rect x="100" y="104" width="8" height="340" fill="#8a6e5d"/><rect x="492" y="104" width="8" height="340" fill="#8a6e5d"/>
-<rect x="84" y="436" width="40" height="8" rx="4" fill="#654b3a"/><rect x="476" y="436" width="40" height="8" rx="4" fill="#654b3a"/>
-<use href="#s-jeans" x="104" y="86" width="150" height="300" style="color:#7fa3cf"/>
-<use href="#s-top" x="228" y="86" width="150" height="250" style="color:#d9a5bc"/>
-<use href="#s-dress" x="348" y="86" width="150" height="270" style="color:#e0605f"/>
-<ellipse cx="420" cy="470" rx="110" ry="10" fill="#000" opacity=".06"/>
-<g><path d="M358 360h104l8 108H350z" fill="#fff"/><path d="M420 360h42l8 108h-50z" fill="#f6efe9"/><path d="M386 360q0-34 24-34t24 34" fill="none" stroke="#1a1414" stroke-width="5"/><text x="410" y="424" text-anchor="middle" font-family="Jost,sans-serif" font-weight="600" font-size="13" fill="#1a1414">HOPEs&amp;Clothes</text></g>
-<g><path d="M452 392h82l6 76h-94z" fill="#d9a5bc"/><path d="M496 392h38l6 76h-44z" fill="#000" opacity=".1"/><path d="M472 392q0-26 20-26t20 26" fill="none" stroke="#9b7e6c" stroke-width="5"/></g>
-<use href="#s-shoe" x="130" y="340" width="110" height="143" style="color:#e9b9a4"/>
-<path d="M548 120l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM60 300l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#9b7e6c"/>
-</svg>
+<div class="show" id="show" aria-label="Featured pieces">
+<div class="halo" aria-hidden="true"></div>
+<div class="arch" id="arch"><div class="slides" id="slides"></div><p class="soon" id="soon">Loading new pieces…</p>
+<button class="tagc" id="tagc" hidden><span id="tagN"></span><b id="tagP"></b></button></div>
+<div class="orb" id="orb" role="tablist" aria-label="Choose a featured piece"></div>
+</div>
 </div>
 </section>
 
@@ -195,10 +197,10 @@ nav a:hover{border-color:var(--berry)}
 <div class="wrap">
 <div class="sh"><h2>How ordering works</h2></div>
 <div class="pg">
-<div><b>Send your bag</b><p>Add pieces, then send the order by email or Instagram message in one tap.</p></div>
+<div><b>Send your bag</b><p>Add pieces, then send the whole order to the store on WhatsApp in one tap.</p></div>
 <div><b>Pay before dispatch</b><p>Payment on delivery isn't available. Your order ships once payment is confirmed.</p></div>
 <div><b>Worldwide delivery</b><p>Based in Lagos, delivering across Nigeria and abroad. The fee is confirmed with your order.</p></div>
-<div><b>Active 24/7</b><p>Questions about sizes or stock? Message the store any time on WhatsApp or Instagram.</p></div>
+<div><b>Active 24/7</b><p>Questions about sizes or stock? Message the store any time on WhatsApp.</p></div>
 </div>
 </div>
 </section>
@@ -218,9 +220,9 @@ nav a:hover{border-color:var(--berry)}
 </style>
 <section class="band news" id="contact">
 <div class="wrap">
-<div><h2>Talk to the store, any time</h2><p>Questions about sizes, stock or delivery? The store is active 24/7 on Instagram and email.</p></div>
+<div><h2>Talk to the store, any time</h2><p>Questions about sizes, stock or delivery? Orders and enquiries go through WhatsApp, 24/7. Follow Instagram for new arrivals.</p></div>
 <div class="cl">
-<a href="https://www.instagram.com/hope_s_clothes___/"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>@hope_s_clothes___</span></a>
+<a href="https://www.instagram.com/hope_s_clothes___/"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>Follow @hope_s_clothes___</span></a>
 <a id="waLink" hidden href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3.5 0-7.2-3.7-7.2-7.2l1.7-.5 1 2z"/></svg><span id="waTxt">WhatsApp</span></a>
 <a href="mailto:ceohopethomas@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>ceohopethomas@gmail.com</span></a>
 </div>
@@ -300,7 +302,7 @@ th{background:var(--pink)}
 <div class="df" id="df">
 <div class="row"><span>Items</span><span id="cnt"></span></div>
 <div class="row tot"><span>Subtotal</span><span id="sub"></span></div>
-<button class="btn" id="checkout">Send order to the store</button>
+<button class="btn" id="checkout">Send order on WhatsApp</button>
 </div>
 </aside>
 <dialog id="qv"></dialog>
@@ -313,9 +315,9 @@ th{background:var(--pink)}
 <script src="config.js"></script>
 <script>
 {
-const SH={Jeans:"jeans",Tops:"top",Dresses:"dress",Swimwear:"swim",Shoes:"shoe",Bags:"bag","Men's shirts":"shirt"};
+const SH={Jeans:"jeans",Dungarees:"jeans",Tops:"top",Sets:"top",Gowns:"dress",Shoes:"shoe"};
 const CAT=Object.keys(SH);
-const SWATCH={Jeans:"#a9c3e0",Tops:"#d9a5bc",Dresses:"#e0605f",Swimwear:"#e8a0b4",Shoes:"#e2b9a0",Bags:"#c9a58c","Men's shirts":"#9cc3e6"};
+const SWATCH={Jeans:"#a9c3e0",Dungarees:"#7f93ad",Tops:"#d9a5bc",Sets:"#e8a0b4",Gowns:"#e0605f",Shoes:"#e2b9a0"};
 const N=v=>"₦"+Math.round(+v||0).toLocaleString("en-NG");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EMAIL="ceohopethomas@gmail.com",IG="hope_s_clothes___",WA=String(C.WHATSAPP||"").replace(/\D/g,"");
@@ -423,7 +425,7 @@ $("#sgOpen2").onclick=()=>$("#sg").showModal();
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d&&d.id!=="ed")d.close()}));
 $("#checkout").onclick=()=>{
 const d=$("#co"),txt=orderText();
-d.innerHTML=`<div class="od"><button class="x" data-close aria-label="Close">${xI}</button><h2>Send your order</h2><p class="small" style="margin-top:0">Send your order on WhatsApp or Instagram, or email it. The store will confirm delivery and payment details. Payment is made before dispatch.</p><pre id="otxt"></pre><div class="acts"><button class="btn" id="copyOrder">Copy order</button>${WA?`<a class="btn ghost" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}">Send on WhatsApp</a>`:""}<a class="btn ghost" href="https://ig.me/m/${IG}">Message on Instagram</a><a class="btn ghost" href="mailto:${EMAIL}?subject=${encodeURIComponent("New order")}&body=${encodeURIComponent(txt)}">Email order</a></div><p class="small">Email: ${EMAIL}</p></div>`;
+d.innerHTML=`<div class="od"><button class="x" data-close aria-label="Close">${xI}</button><h2>Send your order</h2><p class="small" style="margin-top:0">Send your order to the store on WhatsApp. The store will confirm delivery and payment details. Payment is made before dispatch.</p><pre id="otxt"></pre><div class="acts"><a class="btn" href="https://wa.me/${WA||"2348072060594"}?text=${encodeURIComponent(txt)}">Send on WhatsApp</a><button class="btn ghost" id="copyOrder">Copy order</button></div><p class="small">WhatsApp: 0807 206 0594</p></div>`;
 $("#otxt").textContent=txt;d.showModal()};
 
 render();renderCats();renderBag();
@@ -434,10 +436,28 @@ const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
 clearTimeout(timer);
 if(error){if(!P.length)loadState="nodb";render();return}
-P=(data||[]).map(v=>({id:String(v.id),name:String(v.name||"Untitled"),cat:CAT.includes(v.category)?v.category:"Dresses",price:+v.price||0,was:+v.old_price||0,col:String(v.colour||""),sizes:Array.isArray(v.sizes)?v.sizes.map(String):[],desc:String(v.description||""),imgs:Array.isArray(v.images)?v.images.map(String):[],isNew:!!v.is_new,best:!!v.best_seller,soldOut:!!v.sold_out,created:Date.parse(v.created_at)||0}));
-loadState="ready";renderSizes();renderCats();render();renderBag();
+P=(data||[]).map(v=>({id:String(v.id),name:String(v.name||"Untitled"),cat:CAT.includes(v.category)?v.category:"Tops",price:+v.price||0,was:+v.old_price||0,col:String(v.colour||""),sizes:Array.isArray(v.sizes)?v.sizes.map(String):[],desc:String(v.description||""),imgs:Array.isArray(v.images)?v.images.map(String):[],isNew:!!v.is_new,best:!!v.best_seller,soldOut:!!v.sold_out,created:Date.parse(v.created_at)||0}));
+loadState="ready";renderSizes();renderCats();render();renderBag();renderShow();
 }
 if(WA){const l=$("#waLink");l.href="https://wa.me/"+WA;$("#waTxt").textContent="WhatsApp +"+WA;l.hidden=false}
+let showIdx=0,showTimer=null,showItems=[];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pickShow(i){if(!showItems.length)return;showIdx=(i+showItems.length)%showItems.length;const x=showItems[showIdx];
+document.querySelectorAll("#slides img").forEach((m,k)=>m.classList.toggle("on",k===showIdx));
+document.querySelectorAll("#orb button").forEach((b,k)=>b.setAttribute("aria-selected",k===showIdx));
+$("#tagc").hidden=false;$("#tagN").textContent=x.name;$("#tagP").textContent=N(x.price);$("#tagc").dataset.q=x.id}
+function renderShow(){
+const withImg=P.filter(x=>x.imgs&&x.imgs.length&&!x.soldOut);
+const ids=new Set(showItems.map(x=>x.id).join(","));
+showItems=[...withImg.filter(x=>x.best),...withImg.filter(x=>!x.best)].slice(0,5);
+$("#soon").textContent=showItems.length?"":"New pieces coming soon";
+$("#slides").innerHTML=showItems.map((x,k)=>`<img src="${img(x.imgs[0])}" alt="${esc(x.name)}" ${k?'loading="lazy"':""}>`).join("");
+$("#orb").innerHTML=showItems.length>1?showItems.map((x,k)=>`<button role="tab" aria-label="${esc(x.name)}" data-show="${k}"><img src="${img(x.imgs[0])}" alt=""></button>`).join(""):"";
+if(!showItems.length){$("#tagc").hidden=true;return}
+pickShow(Math.min(showIdx,showItems.length-1));
+clearInterval(showTimer);if(!calm&&showItems.length>1)showTimer=setInterval(()=>pickShow(showIdx+1),4500);
+}
+$("#orb").addEventListener("click",e=>{const b=e.target.closest("[data-show]");if(!b)return;pickShow(+b.dataset.show);clearInterval(showTimer);if(!calm)showTimer=setInterval(()=>pickShow(showIdx+1),6000)});
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loadState==="ready")load()});
 }

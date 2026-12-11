@@ -143,7 +143,7 @@ dialog::backdrop{background:#f1e9e3cc}
 <label class="f">Colour<input id="fCol" maxlength="40" placeholder="e.g. Light wash"></label>
 <label class="f">Sizes <span class="small">separate with commas</span><input id="fS" placeholder="S, M, L, XL"></label>
 </div>
-<div class="pres"><span class="small">Quick sizes:</span><button type="button" data-ps="S, M, L, XL">S–XL</button><button type="button" data-ps="6, 8, 10, 12, 14, 16, 18">UK 6–18</button><button type="button" data-ps="37, 38, 39, 40, 41, 42">Shoes 37–42</button><button type="button" data-ps="One size">One size</button></div>
+<div class="pres"><span class="small">Quick sizes:</span><button type="button" data-ps="S, M, L, XL, XXL, XXXL">S–XXXL</button><button type="button" data-ps="S, M, L, XL">S–XL</button><button type="button" data-ps="6, 8, 10, 12, 14, 16, 18">UK 6–18</button><button type="button" data-ps="37, 38, 39, 40, 41, 42">Shoes 37–42</button><button type="button" data-ps="One size">One size</button></div>
 <label class="f">Description<textarea id="fD" rows="3" maxlength="1000" placeholder="Fabric, fit, how to style it…"></textarea></label>
 <div class="tg"><label><input type="checkbox" id="fNew"> New in</label><label><input type="checkbox" id="fBest"> Best seller</label><label><input type="checkbox" id="fSold"> Sold out</label></div>
 <p class="msg" id="edMsg" aria-live="polite"></p>
@@ -161,8 +161,8 @@ dialog::backdrop{background:#f1e9e3cc}
 <script>
 {
 const C=window.HC_CONFIG||{};
-const CAT=["Jeans","Tops","Dresses","Swimwear","Shoes","Bags","Men's shirts"];
-const PRESET={Jeans:"6, 8, 10, 12, 14, 16, 18",Shoes:"37, 38, 39, 40, 41, 42",Bags:"One size"};
+const CAT=["Jeans","Dungarees","Tops","Sets","Gowns","Shoes"];
+const PRESET={Shoes:"37, 38, 39, 40, 41, 42"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const N=v=>"₦"+Math.round(+v||0).toLocaleString("en-NG");
@@ -224,11 +224,11 @@ const x=id?P.find(p=>p.id===id):null;edId=x?x.id:null;removed=[];
 pics=x?(x.images||[]).map(path=>({path,url:pubUrl(path)})):[];
 $("#edT").textContent=x?"Edit product":"Add product";
 $("#fN").value=x?.name||"";$("#fC").value=x?.category||"Jeans";$("#fP").value=x?.price??"";$("#fW").value=x?.old_price||"";$("#fCol").value=x?.colour||"";
-$("#fS").value=x?(x.sizes||[]).join(", "):PRESET[$("#fC").value]||"S, M, L, XL";$("#fD").value=x?.description||"";
+$("#fS").value=x?(x.sizes||[]).join(", "):PRESET[$("#fC").value]||"S, M, L, XL, XXL, XXXL";$("#fD").value=x?.description||"";
 $("#fNew").checked=x?!!x.is_new:true;$("#fBest").checked=!!x?.best_seller;$("#fSold").checked=!!x?.sold_out;$("#edMsg").textContent="";
 drawPics();$("#ed").showModal();
 }
-$("#fC").addEventListener("change",()=>{const cur=$("#fS").value.trim();if(["S, M, L, XL",...Object.values(PRESET),""].includes(cur))$("#fS").value=PRESET[$("#fC").value]||"S, M, L, XL"});
+$("#fC").addEventListener("change",()=>{const cur=$("#fS").value.trim();if(["S, M, L, XL","S, M, L, XL, XXL, XXXL",...Object.values(PRESET),""].includes(cur))$("#fS").value=PRESET[$("#fC").value]||"S, M, L, XL, XXL, XXXL"});
 $("#fi").addEventListener("change",e=>{for(const f of e.target.files){if(f.type.startsWith("image/"))pics.push({file:f,url:URL.createObjectURL(f)})}e.target.value="";drawPics()});
 $("#pics").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.id==="addPic"){$("#fi").click();return}
