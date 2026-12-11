@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOPEs&amp;Clothes admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf6;--ink:#1a1414;--soft:#7d6a5e;--pink:#fff1f1;--blush:#fff9f3;--line:#ece3dc;--coral:#e0605f;--mocha:#9b7e6c;--greige:#f1ebe4;--ok:#2f7d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Jost",system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#3a302c}.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.red{background:var(--coral)}
+.small{font-size:13px;color:var(--soft)}
+.logo{font-family:"Jost",sans-serif;font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--coral)}
+label.f{display:grid;gap:5px;font-weight:600;font-size:15px}
+label.f input,label.f select,label.f textarea{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;font-size:16px;font-weight:400}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--ink);outline:0}
+.msg{min-height:20px;font-size:14px;color:var(--coral);margin:0}
+.msg.ok{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* login */
+.auth{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(180deg,var(--pink),var(--blush))}
+.box{width:min(420px,100%);background:#fff;border-radius:26px;padding:28px 24px;display:grid;gap:14px;box-shadow:0 10px 40px #1a141410}
+.box h1{font-size:30px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--greige);border-radius:999px;padding:4px}
+.tabs button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:600}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 4px #0001}
+.pw{position:relative}
+.pw input{width:100%;padding-right:64px!important}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;border:0;background:none;color:var(--soft);font-weight:600}
+
+/* app */
+header{position:sticky;top:0;z-index:10;background:#fffaf6ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.hd .sp{flex:1}
+.hd a.l,.hd button.l{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+main{max-width:1100px;margin:auto;padding:20px 16px 80px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:clamp(28px,4vw,38px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--greige);border-radius:18px;padding:14px 16px}
+.stats b{display:block;font-family:"Jost",sans-serif;font-size:30px;font-weight:500}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input,.tools select{min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px}
+.tools input{flex:1;min-width:200px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+.row img,.row .noimg{width:72px;height:90px;border-radius:12px;object-fit:cover;background:var(--greige);display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center}
+.row h3{font-size:18px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bd{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--greige)}
+.bd.c{background:var(--coral);color:#fff}.bd.k{background:var(--ink);color:#fff}
+.ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ra button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.ra .del{color:var(--coral)}
+@media(max-width:560px){.row{grid-template-columns:64px minmax(0,1fr)}.row img,.row .noimg{width:64px;height:80px}.ra{grid-column:1/-1;justify-content:stretch}.ra button{flex:1}}
+.empty{text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:22px;padding:40px 16px;display:grid;gap:10px;justify-items:center}
+
+/* editor */
+dialog{border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);width:min(760px,calc(100% - 16px));max-height:calc(100dvh - 16px);box-shadow:0 20px 60px #1a141422}
+dialog::backdrop{background:#f1e9e3cc}
+.ed{padding:22px;display:grid;gap:14px;position:relative}
+.ed h2{font-size:28px;padding-right:50px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--greige);font-size:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pic{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--greige)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.cover{outline:3px solid var(--ink)}
+.pic .cv{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pic .pa{position:absolute;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;gap:4px}
+.pic .pa button{width:32px;height:32px;border-radius:50%;border:0;background:#fffe;font-size:14px;font-weight:700}
+.addpic{aspect-ratio:4/5;border-radius:14px;border:2px dashed var(--mocha);background:#fff;display:grid;place-items:center;text-align:center;color:var(--soft);font-weight:600;padding:8px}
+.pres{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pres button{min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:14px}
+.tg{display:flex;gap:18px;flex-wrap:wrap}
+.tg label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}
+.tg input{width:22px;height:22px;accent-color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;max-width:calc(100% - 32px);font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<section class="auth" id="authView">
+<div class="box">
+<a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a>
+<h1 id="authTitle">Admin login</h1>
+<div class="tabs" role="tablist"><button role="tab" id="tLogin" aria-selected="true">Log in</button><button role="tab" id="tSetup" aria-selected="false">First-time setup</button></div>
+<form id="loginF" class="box" style="padding:0;box-shadow:none">
+<label class="f">WhatsApp number<input id="lPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+234 80X XXX XXXX" required></label>
+<label class="f">Password<span class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" data-eye="lPass">Show</button></span></label>
+<p class="msg" id="lMsg" aria-live="polite"></p>
+<button class="btn" id="lBtn">Log in</button>
+<p class="small" style="margin:0">Forgot your password? Ask your web developer to reset it.</p>
+</form>
+<form id="setupF" class="box" style="padding:0;box-shadow:none" hidden>
+<p class="small" style="margin:0">Use this once to create your password. You need the setup code from your web developer.</p>
+<label class="f">WhatsApp number<input id="sPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+234 80X XXX XXXX" required></label>
+<label class="f">Setup code<input id="sCode" autocomplete="one-time-code" required></label>
+<label class="f">New password <span class="small">at least 8 characters</span><span class="pw"><input id="sPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-eye="sPass">Show</button></span></label>
+<label class="f">Repeat password<input id="sPass2" type="password" autocomplete="new-password" required></label>
+<p class="msg" id="sMsg" aria-live="polite"></p>
+<button class="btn" id="sBtn">Create my login</button>
+</form>
+</div>
+</section>
+
+<div id="appView" hidden>
+<header><div class="hd"><a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a><span class="small">Admin</span><span class="sp"></span><a class="l" id="storeLink" href="#" hidden>View store</a><button class="l" id="pwBtn">Change password</button><button class="l" id="outBtn">Log out</button></div></header>
+<main>
+<div class="top"><div><h1>Products</h1><p class="small" style="margin:4px 0 0">Changes show on the store as soon as you save.</p></div><button class="btn" id="addBtn">+ Add product</button></div>
+<div class="stats" id="stats"></div>
+<div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><select id="fcat" aria-label="Category"></select></div>
+<div class="list" id="list"></div>
+</main>
+</div>
+
+<dialog id="ed"><form class="ed" id="edF" novalidate>
+<button type="button" class="x" data-close aria-label="Close">✕</button>
+<h2 id="edT">Add product</h2>
+<div><b>Photos</b> <span class="small">the first photo is the cover. Use ◀ ▶ to reorder.</span></div>
+<div class="pics" id="pics"></div>
+<input type="file" id="fi" accept="image/*" multiple hidden>
+<div class="g2">
+<label class="f">Product name<input id="fN" maxlength="120" required placeholder="e.g. High-waist mom jeans"></label>
+<label class="f">Category<select id="fC"></select></label>
+<label class="f">Price (₦)<input id="fP" type="number" min="0" step="50" inputmode="numeric" required></label>
+<label class="f">Old price (₦) <span class="small">optional, shows a sale tag</span><input id="fW" type="number" min="0" step="50" inputmode="numeric"></label>
+<label class="f">Colour<input id="fCol" maxlength="40" placeholder="e.g. Light wash"></label>
+<label class="f">Sizes <span class="small">separate with commas</span><input id="fS" placeholder="S, M, L, XL"></label>
+</div>
+<div class="pres"><span class="small">Quick sizes:</span><button type="button" data-ps="S, M, L, XL">S–XL</button><button type="button" data-ps="6, 8, 10, 12, 14, 16, 18">UK 6–18</button><button type="button" data-ps="37, 38, 39, 40, 41, 42">Shoes 37–42</button><button type="button" data-ps="One size">One size</button></div>
+<label class="f">Description<textarea id="fD" rows="3" maxlength="1000" placeholder="Fabric, fit, how to style it…"></textarea></label>
+<div class="tg"><label><input type="checkbox" id="fNew"> New in</label><label><input type="checkbox" id="fBest"> Best seller</label><label><input type="checkbox" id="fSold"> Sold out</label></div>
+<p class="msg" id="edMsg" aria-live="polite"></p>
+<div class="acts"><button class="btn" id="edSave">Save product</button><button type="button" class="btn ghost" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="cf"><div class="ed"><h2>Delete this product?</h2><p id="cfT" style="margin:0;font-weight:600"></p><p class="small" style="margin:0">It and all its photos are removed from the store for good.</p><p class="msg" id="cfMsg"></p><div class="acts"><button class="btn red" id="cfYes">Delete</button><button class="btn ghost" data-close>Keep it</button></div></div></dialog>
+
+<dialog id="pw"><form class="ed" id="pwF"><button type="button" class="x" data-close aria-label="Close">✕</button><h2>Change password</h2><label class="f">New password <span class="small">at least 8 characters</span><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label><label class="f">Repeat new password<input id="pw2" type="password" autocomplete="new-password" required></label><p class="msg" id="pwMsg" aria-live="polite"></p><div class="acts"><button class="btn" id="pwSave">Save password</button></div></form></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.HC_CONFIG||{};
+const CAT=["Jeans","Tops","Dresses","Swimwear","Shoes","Bags","Men's shirts"];
+const PRESET={Jeans:"6, 8, 10, 12, 14, 16, 18",Shoes:"37, 38, 39, 40, 41, 42",Bags:"One size"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=v=>"₦"+Math.round(+v||0).toLocaleString("en-NG");
+const phoneEmail=p=>{let d=String(p||"").replace(/\D/g,"");if(/^0\d{10}$/.test(d))d="234"+d.slice(1);return d+"@admin.hopesclothes.app"};
+const pubUrl=path=>`${C.SUPABASE_URL}/storage/v1/object/public/products/${String(path).split("/").map(encodeURIComponent).join("/")}`;
+let tt;const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)};
+const friendly=e=>{const m=(e&&e.message)||String(e||"");if(/Invalid login/i.test(m))return"That number or password is not right.";if(/fetch/i.test(m))return"Can't reach the server. Check your internet and try again.";return m||"Something went wrong. Please try again."};
+
+if(!window.supabase||!C.SUPABASE_URL||/YOUR_/.test(C.SUPABASE_URL)){$("#lMsg").textContent="The admin site isn't connected yet (config.js needs the Supabase settings).";}
+const sb=window.supabase&&C.SUPABASE_URL&&!/YOUR_/.test(C.SUPABASE_URL)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
+if(C.STORE_URL&&/^https:\/\//.test(C.STORE_URL)){$("#storeLink").href=C.STORE_URL;$("#storeLink").hidden=false}
+
+/* ---- auth ---- */
+const tab=w=>{const s=w==="setup";$("#tLogin").setAttribute("aria-selected",!s);$("#tSetup").setAttribute("aria-selected",s);$("#loginF").hidden=s;$("#setupF").hidden=!s;$("#authTitle").textContent=s?"Set up your login":"Admin login"};
+$("#tLogin").onclick=()=>tab("login");$("#tSetup").onclick=()=>tab("setup");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=$("#"+b.dataset.eye);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide"});
+
+async function enter(){
+const {data}=await sb.rpc("is_admin");
+if(data!==true){await sb.auth.signOut();$("#lMsg").textContent="This login doesn't have admin access.";return}
+$("#authView").hidden=true;$("#appView").hidden=false;loadProducts();
+}
+$("#loginF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#lMsg");m.className="msg";m.textContent="";
+const phone=$("#lPhone").value,pass=$("#lPass").value;if(phone.replace(/\D/g,"").length<10){m.textContent="Enter your full WhatsApp number.";return}
+$("#lBtn").disabled=true;try{const {error}=await sb.auth.signInWithPassword({email:phoneEmail(phone),password:pass});if(error)throw error;$("#lPass").value="";await enter()}catch(err){m.textContent=friendly(err)}finally{$("#lBtn").disabled=false}});
+$("#setupF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#sMsg");m.className="msg";
+const phone=$("#sPhone").value,code=$("#sCode").value.trim(),p1=$("#sPass").value,p2=$("#sPass2").value;
+if(p1.length<8){m.textContent="Password must be at least 8 characters.";return}if(p1!==p2){m.textContent="The two passwords don't match.";return}
+$("#sBtn").disabled=true;try{const {error}=await sb.rpc("setup_admin",{p_phone:phone,p_code:code,p_password:p1});if(error)throw error;
+const r=await sb.auth.signInWithPassword({email:phoneEmail(phone),password:p1});if(r.error)throw r.error;$("#sPass").value=$("#sPass2").value="";toast("Your login is ready");await enter()}catch(err){m.textContent=friendly(err)}finally{$("#sBtn").disabled=false}});
+$("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+/* ---- products ---- */
+let P=[];
+$("#fcat").innerHTML=`<option value="">All categories</option>`+CAT.map(c=>`<option>${esc(c)}</option>`).join("");
+$("#fC").innerHTML=CAT.map(c=>`<option>${esc(c)}</option>`).join("");
+async function loadProducts(){
+$("#list").innerHTML=`<p class="small">Loading products…</p>`;
+const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+if(error){$("#list").innerHTML=`<div class="empty"><h3>Couldn't load products</h3><p class="small">${esc(friendly(error))}</p><button class="btn" id="retry">Try again</button></div>`;return}
+P=data||[];draw();
+}
+function draw(){
+const q=$("#q").value.trim().toLowerCase(),c=$("#fcat").value;
+const r=P.filter(x=>(!c||x.category===c)&&(!q||[x.name,x.colour,x.category].join(" ").toLowerCase().includes(q)));
+const sale=P.filter(x=>x.old_price>x.price).length,sold=P.filter(x=>x.sold_out).length;
+$("#stats").innerHTML=[["Products",P.length],["In stock",P.length-sold],["Sold out",sold],["On sale",sale]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join("");
+$("#list").innerHTML=!P.length?`<div class="empty"><h3>No products yet</h3><p class="small">Add your first product with photos from your phone.</p><button class="btn" data-add>+ Add product</button></div>`:!r.length?`<div class="empty"><h3>Nothing matches</h3></div>`:r.map(x=>`<div class="row">${x.images&&x.images[0]?`<img src="${pubUrl(x.images[0])}" alt="" loading="lazy">`:`<div class="noimg">No photo</div>`}<div><h3>${esc(x.name)}</h3><div class="small">${esc(x.category)} · ${N(x.price)}${x.old_price>x.price?` <s>${N(x.old_price)}</s>`:""} · ${(x.images||[]).length} photo${(x.images||[]).length===1?"":"s"}</div><div class="badges">${x.sold_out?'<span class="bd k">Sold out</span>':""}${x.old_price>x.price?'<span class="bd c">Sale</span>':""}${x.is_new?'<span class="bd">New</span>':""}${x.best_seller?'<span class="bd">Best seller</span>':""}</div></div><div class="ra"><button data-sold="${esc(x.id)}">${x.sold_out?"Back in stock":"Mark sold out"}</button><button data-ed="${esc(x.id)}">Edit</button><button class="del" data-del="${esc(x.id)}">Delete</button></div></div>`).join("");
+}
+$("#q").oninput=draw;$("#fcat").onchange=draw;
+
+/* ---- editor ---- */
+let edId=null,pics=[],removed=[],saving=false,delId=null;
+function drawPics(){
+$("#pics").innerHTML=pics.map((p,i)=>`<div class="pic ${i===0?"cover":""}"><img src="${p.url}" alt="Photo ${i+1}"><div class="pa"><span>${i>0?`<button type="button" data-mv="${i}" data-d="-1" aria-label="Move left">◀</button>`:""}${i<pics.length-1?` <button type="button" data-mv="${i}" data-d="1" aria-label="Move right">▶</button>`:""}</span><button type="button" data-rmv="${i}" aria-label="Remove photo">✕</button></div>${i===0?'<span class="cv">Cover</span>':""}</div>`).join("")+`<button type="button" class="addpic" id="addPic">+ Add photos<br><span class="small">from your phone or computer</span></button>`;
+}
+function openEd(id){
+const x=id?P.find(p=>p.id===id):null;edId=x?x.id:null;removed=[];
+pics=x?(x.images||[]).map(path=>({path,url:pubUrl(path)})):[];
+$("#edT").textContent=x?"Edit product":"Add product";
+$("#fN").value=x?.name||"";$("#fC").value=x?.category||"Jeans";$("#fP").value=x?.price??"";$("#fW").value=x?.old_price||"";$("#fCol").value=x?.colour||"";
+$("#fS").value=x?(x.sizes||[]).join(", "):PRESET[$("#fC").value]||"S, M, L, XL";$("#fD").value=x?.description||"";
+$("#fNew").checked=x?!!x.is_new:true;$("#fBest").checked=!!x?.best_seller;$("#fSold").checked=!!x?.sold_out;$("#edMsg").textContent="";
+drawPics();$("#ed").showModal();
+}
+$("#fC").addEventListener("change",()=>{const cur=$("#fS").value.trim();if(["S, M, L, XL",...Object.values(PRESET),""].includes(cur))$("#fS").value=PRESET[$("#fC").value]||"S, M, L, XL"});
+$("#fi").addEventListener("change",e=>{for(const f of e.target.files){if(f.type.startsWith("image/"))pics.push({file:f,url:URL.createObjectURL(f)})}e.target.value="";drawPics()});
+$("#pics").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="addPic"){$("#fi").click();return}
+if(b.dataset.rmv!=null){const [p]=pics.splice(+b.dataset.rmv,1);if(p.path)removed.push(p.path)}
+if(b.dataset.mv!=null){const i=+b.dataset.mv,j=i+ +b.dataset.d;[pics[i],pics[j]]=[pics[j],pics[i]]}
+drawPics()});
+async function shrink(file){
+try{const b=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(b.width,b.height));const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);const out=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return out||file}catch(e){return file}
+}
+$("#edF").addEventListener("submit",async e=>{
+e.preventDefault();if(saving)return;const m=$("#edMsg");m.className="msg";
+const name=$("#fN").value.trim(),price=Math.round(Number($("#fP").value)),old=Math.round(Number($("#fW").value))||0;
+if(!name){m.textContent="Please add a product name.";$("#fN").focus();return}
+if(!(price>0)){m.textContent="Please add a price above ₦0.";$("#fP").focus();return}
+if(!pics.length){m.textContent="Please add at least one photo.";return}
+saving=true;$("#edSave").disabled=true;
+try{
+const id=edId||crypto.randomUUID();const todo=pics.filter(p=>p.file).length;let n=0;
+for(const p of pics){if(p.path)continue;n++;m.className="msg ok";m.textContent=`Uploading photo ${n} of ${todo}…`;
+const blob=await shrink(p.file);const ext=blob.type==="image/jpeg"?"jpg":(p.file.name.split(".").pop()||"jpg").toLowerCase();
+const path=`${id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+const {error}=await sb.storage.from("products").upload(path,blob,{contentType:blob.type||p.file.type,cacheControl:"31536000",upsert:false});if(error)throw error;p.path=path;delete p.file}
+m.textContent="Saving…";
+const row={id,name,category:$("#fC").value,price,old_price:old>price?old:null,colour:$("#fCol").value.trim(),sizes:$("#fS").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,30),description:$("#fD").value.trim(),images:pics.map(p=>p.path),is_new:$("#fNew").checked,best_seller:$("#fBest").checked,sold_out:$("#fSold").checked};
+const {error}=edId?await sb.from("products").update(row).eq("id",id):await sb.from("products").insert(row);if(error)throw error;
+if(removed.length)await sb.storage.from("products").remove(removed);
+$("#ed").close();toast(edId?"Product updated":"Product added to the store");loadProducts();
+}catch(err){m.className="msg";m.textContent="Couldn't save: "+friendly(err)}
+finally{saving=false;$("#edSave").disabled=false}
+});
+
+document.addEventListener("click",async e=>{
+const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+if("close" in d)t.closest("dialog").close();
+if("add" in d||t.id==="addBtn")openEd();
+if(t.id==="retry")loadProducts();
+if(d.ps)$("#fS").value=d.ps;
+if(d.ed)openEd(d.ed);
+if(d.del){delId=d.del;$("#cfT").textContent=P.find(p=>p.id===delId)?.name||"";$("#cfMsg").textContent="";$("#cf").showModal()}
+if(d.sold){const x=P.find(p=>p.id===d.sold);t.disabled=true;const {error}=await sb.from("products").update({sold_out:!x.sold_out}).eq("id",x.id);if(error)toast("Couldn't update: "+friendly(error));else{x.sold_out=!x.sold_out;toast(x.sold_out?"Marked sold out":"Back in stock");draw()}}
+});
+$("#cfYes").onclick=async()=>{const x=P.find(p=>p.id===delId);if(!x)return $("#cf").close();$("#cfYes").disabled=true;
+try{const {error}=await sb.from("products").delete().eq("id",x.id);if(error)throw error;if(x.images&&x.images.length)await sb.storage.from("products").remove(x.images);$("#cf").close();toast("Product deleted");loadProducts()}catch(err){$("#cfMsg").textContent=friendly(err)}finally{$("#cfYes").disabled=false}};
+$("#pwBtn").onclick=()=>{$("#pw1").value=$("#pw2").value="";$("#pwMsg").textContent="";$("#pw").showModal()};
+$("#pwF").addEventListener("submit",async e=>{e.preventDefault();const m=$("#pwMsg");m.className="msg";const a=$("#pw1").value,b=$("#pw2").value;
+if(a.length<8){m.textContent="At least 8 characters, please.";return}if(a!==b){m.textContent="The two passwords don't match.";return}
+$("#pwSave").disabled=true;const {error}=await sb.auth.updateUser({password:a});$("#pwSave").disabled=false;if(error){m.textContent=friendly(error);return}$("#pw").close();toast("Password changed")});
+document.querySelectorAll("dialog").forEach(dl=>dl.addEventListener("click",e=>{if(e.target===dl&&dl.id!=="ed")dl.close()}));
+
+if(sb)sb.auth.getSession().then(({data})=>{if(data.session)enter()});
+}
+</script>
+</body>
+</html>
