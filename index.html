@@ -64,7 +64,7 @@ nav a:hover{border-color:var(--berry)}
 <header>
 <div class="hd">
 <a class="logo" href="#top">HOPEs<i>&amp;</i>Clothes</a>
-<nav aria-label="Main"><a href="#shop" data-nav="All">Shop all</a><a href="#cats">Categories</a><a href="#shop" data-nav="Jeans">Jeans</a><a href="#shop" data-nav="Sale" style="color:var(--coral)">Sale</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#shop" data-nav="All">Shop all</a><a href="#cats">Categories</a><a href="#shop" data-nav="Jeans">Jeans</a><a href="#shop" data-nav="Sale">Sale</a><a href="#contact">Contact</a></nav>
 <label class="srch"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search jeans, tops, shoes…" aria-label="Search products"></label>
 <div class="icons">
 <button class="ib" id="wishBtn" aria-label="Saved items"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b id="wc"></b></button>
@@ -141,7 +141,10 @@ nav a:hover{border-color:var(--berry)}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
 .chip[aria-pressed=true]{background:var(--berry);color:#fff;border-color:var(--berry)}
-.sel{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231a1414' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px 8px!important;cursor:pointer}
+select::-ms-expand{display:none}
+.sel{min-height:44px;padding:0 42px 0 18px;border-radius:999px;border:1.5px solid var(--line);background-color:var(--card);font-size:16px;color:var(--ink)}
+.sel:hover,.sel:focus{border-color:var(--ink)}
 .bar .sp{flex:1}
 .res{margin:6px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(12px,2vw,22px)}
@@ -268,7 +271,7 @@ footer p{color:var(--soft);max-width:34ch}
 .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff}
 .qty button{width:36px;height:36px;border:0;background:none;font-size:18px;color:var(--ink)}
 .qty span{min-width:22px;text-align:center}
-.ln select{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 10px;font-size:16px}
+.ln select{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background-color:#fff;padding:0 36px 0 14px;font-size:16px}
 .rm{border:0;background:none;color:var(--soft);text-decoration:underline;min-height:36px;padding:0}
 .df{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
 .row{display:flex;justify-content:space-between}

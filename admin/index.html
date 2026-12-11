@@ -24,7 +24,7 @@ button{cursor:pointer}
 .logo{font-family:"Jost",sans-serif;font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
 .logo i{font-style:normal;color:var(--coral)}
 label.f{display:grid;gap:5px;font-weight:600;font-size:15px}
-label.f input,label.f select,label.f textarea{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;font-size:16px;font-weight:400}
+label.f input,label.f select,label.f textarea{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background-color:#fff;padding:10px 14px;font-size:16px;font-weight:400}
 label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--ink);outline:0}
 .msg{min-height:20px;font-size:14px;color:var(--coral);margin:0}
 .msg.ok{color:var(--ok)}
@@ -53,7 +53,8 @@ main{max-width:1100px;margin:auto;padding:20px 16px 80px}
 .stats div{background:var(--greige);border-radius:18px;padding:14px 16px}
 .stats b{display:block;font-family:"Jost",sans-serif;font-size:30px;font-weight:500}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.tools input,.tools select{min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231a1414' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px 8px!important;padding-right:42px!important;cursor:pointer}
+.tools input,.tools select{min-height:46px;border-radius:999px;border:1.5px solid var(--line);background-color:#fff;padding:0 16px;font-size:16px}
 .tools input{flex:1;min-width:200px}
 .list{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
