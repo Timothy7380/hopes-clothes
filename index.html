@@ -337,7 +337,6 @@ const sym=(cat,cls="")=>`<svg class="${cls}" viewBox="0 0 200 260" style="backgr
 const pic=(x,cls="")=>x.imgs&&x.imgs.length?`<img class="${cls}" src="${img(x.imgs[0])}" alt="${esc(x.name)}" loading="lazy">`:sym(x.cat,cls);
 const heart=`<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>`;
 const xI=`<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
-$("#fC").innerHTML=CAT.map(c=>`<option>${esc(c)}</option>`).join("");
 $("#sgBody").innerHTML=[["S","8",84,66,90],["M","10–12",90,72,96],["L","14",96,78,102],["XL","16–18",104,86,110]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("");
 $("#footCats").innerHTML=CAT.map(c=>`<a href="#shop" data-nav="${esc(c)}">${esc(c)}</a>`).join("");
 
