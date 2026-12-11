@@ -197,7 +197,7 @@ nav a:hover{border-color:var(--berry)}
 <div><b>Send your bag</b><p>Add pieces, then send the order by email or Instagram message in one tap.</p></div>
 <div><b>Pay before dispatch</b><p>Payment on delivery isn't available. Your order ships once payment is confirmed.</p></div>
 <div><b>Worldwide delivery</b><p>Based in Lagos, delivering across Nigeria and abroad. The fee is confirmed with your order.</p></div>
-<div><b>Full catalogue</b><p>See every piece in stock on the <a href="https://catlog.shop/hopes_clothes_">Catlog store</a>.</p></div>
+<div><b>Active 24/7</b><p>Questions about sizes or stock? Message the store any time on WhatsApp or Instagram.</p></div>
 </div>
 </div>
 </section>
@@ -222,7 +222,6 @@ nav a:hover{border-color:var(--berry)}
 <a href="https://www.instagram.com/hope_s_clothes___/"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>@hope_s_clothes___</span></a>
 <a id="waLink" hidden href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3.5 0-7.2-3.7-7.2-7.2l1.7-.5 1 2z"/></svg><span id="waTxt">WhatsApp</span></a>
 <a href="mailto:ceohopethomas@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>ceohopethomas@gmail.com</span></a>
-<a href="https://catlog.shop/hopes_clothes_"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>catlog.shop/hopes_clothes_</span></a>
 </div>
 </div>
 </section>
@@ -242,7 +241,7 @@ footer p{color:var(--soft);max-width:34ch}
 <div class="fg">
 <div><a class="logo" href="#top" style="opacity:1;color:var(--berry)">HOPEs<i>&amp;</i>Clothes</a><p>Online fashion store in Lagos with worldwide delivery. Active 24/7.</p></div>
 <div><h4>Shop</h4><div id="footCats"></div></div>
-<div><h4>Help</h4><button class="fl" id="sgOpen2">Size guide</button><a href="#contact">Contact us</a><a href="https://catlog.shop/hopes_clothes_">Full catalogue</a><a href="https://www.instagram.com/hope_s_clothes___/">Instagram</a></div>
+<div><h4>Help</h4><button class="fl" id="sgOpen2">Size guide</button><a href="#contact">Contact us</a><a href="https://www.instagram.com/hope_s_clothes___/">Instagram</a></div>
 </div>
 <div class="copy">© 2026 HOPEs&amp;Clothes. Payment before dispatch · no payment on delivery.</div>
 </div>
@@ -359,10 +358,10 @@ $("#savedOnly").textContent=`Saved (${wish.filter(w=>byId(w)).length})`;
 $("#shopTitle").textContent=st.saved?"Your saved pieces":st.sale?"On sale now":st.cat==="All"?(st.sort==="new"?"New in":"Shop all"):st.cat;
 const g=$("#grid");
 if(loadState==="loading"){$("#res").textContent="Loading the shop…";g.innerHTML='<div class="skel"></div>'.repeat(4);return}
-if(loadState==="nodb"||loadState==="slow"){$("#res").textContent="";g.innerHTML=`<div class="empty"><h3>${loadState==="slow"?"The shop is taking a while to load":"The shop couldn't load here"}</h3><p class="small">You can still browse every piece on the full catalogue or Instagram.</p><div class="acts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="https://catlog.shop/hopes_clothes_">Full catalogue</a><a class="btn ghost" href="https://www.instagram.com/hope_s_clothes___/">Instagram</a></div></div>`;return}
+if(loadState==="nodb"||loadState==="slow"){$("#res").textContent="";g.innerHTML=`<div class="empty"><h3>${loadState==="slow"?"The shop is taking a while to load":"The shop couldn't load here"}</h3><p class="small">Please refresh in a moment, or see new pieces on Instagram.</p><div class="acts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="https://www.instagram.com/hope_s_clothes___/">Instagram</a></div></div>`;return}
 const r=list();
 $("#res").textContent=P.length?`${r.length} of ${P.length} pieces`:"";
-if(!P.length){g.innerHTML=`<div class="empty"><h3>New pieces are on the way</h3><p class="small">Products are being added. Meanwhile, see what's in stock on the full catalogue.</p><a class="btn" href="https://catlog.shop/hopes_clothes_">Full catalogue</a></div>`;return}
+if(!P.length){g.innerHTML=`<div class="empty"><h3>New pieces are on the way</h3><p class="small">Products are being added. Meanwhile, see the latest pieces on Instagram.</p><a class="btn" href="https://www.instagram.com/hope_s_clothes___/">See us on Instagram</a></div>`;return}
 g.innerHTML=r.length?r.map(x=>`<article class="card"><button class="ph" data-q="${esc(x.id)}" aria-label="Quick view ${esc(x.name)}" style="background:var(--greige)">${pic(x)}${off(x)?`<span class="tag off">${off(x)}% off</span>`:x.best?`<span class="tag">Best seller</span>`:x.isNew?`<span class="tag">New</span>`:""}${x.soldOut?'<span class="so">Sold out</span>':""}</button><button class="heart" data-w="${esc(x.id)}" aria-pressed="${wish.includes(x.id)}" aria-label="Save ${esc(x.name)}">${heart}</button><div class="meta"><h3><button data-q="${esc(x.id)}">${esc(x.name)}</button></h3><div class="c">${esc([x.col,x.cat].filter(Boolean).join(" · "))}</div><div class="pr"><b>${N(x.price)}</b>${off(x)?`<s>${N(x.was)}</s>`:""}</div><button class="add" data-a="${esc(x.id)}" ${x.soldOut?"disabled":""}>${x.soldOut?"Sold out":"Quick add"}</button></div></article>`).join(""):`<div class="empty"><h3>Nothing matches yet</h3><p class="small">Try another size or price, or clear the filters.</p><button class="btn" id="clear">Clear filters</button></div>`;
 $("#wc").textContent=wish.filter(w=>byId(w)).length||"";
 }
