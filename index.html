@@ -321,6 +321,19 @@ th{background:var(--pink)}
 <dialog id="co"></dialog>
 
 <div class="toast" id="toast" role="status"></div>
+<a class="wa" id="waFab" href="https://wa.me/2348072060594?text=Hello%20HOPEs%26Clothes%2C%20I%27d%20like%20to%20ask%20about%20an%20item" aria-label="Chat with HOPEs&amp;Clothes on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#25D366" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/><path fill="#fff" d="M23.3 19.2c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6 3.2 1.3 3.8 1 4.5.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.6-.4z"/></svg><span class="wtx">Chat with us</span></a>
+<style>
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:8px;height:58px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:#ffffff8c;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid #ffffffb3;box-shadow:0 10px 30px #1a141426,inset 0 1px 0 #fff;transition:transform .25s,background .25s,bottom .35s cubic-bezier(.2,.8,.2,1)}
+.wa:hover{transform:translateY(-2px);background:#ffffffcc}
+.wa .wtx{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+.wa:hover .wtx,.wa:focus-visible .wtx{max-width:120px}
+.wa::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid #25D36655;animation:waPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+body:has(.toast.on) .wa{bottom:100px}
+body:has(.drawer.on) .wa,body:has(dialog[open]) .wa{opacity:0;pointer-events:none}
+@media(max-width:600px){.wa{height:54px;padding:0 12px}}
+</style>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
