@@ -88,6 +88,7 @@ nav a:hover{border-color:var(--berry)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 6s ease}
 .slides img.on{opacity:1;transform:scale(1)}
 .soon{position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--soft);margin:0}
+.tagc[hidden]{display:none}
 .tagc{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:calc(100% - 24px);background:#fffffff2;border:0;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px #1a141422;font-weight:500}
 .tagc span{overflow:hidden;text-overflow:ellipsis}.tagc b{color:var(--coral)}
 .orb{position:absolute;right:max(0px,calc(50% - 290px));top:50%;translate:0 -50%;display:grid;gap:12px}
@@ -315,6 +316,7 @@ th{background:var(--pink)}
 <script src="config.js"></script>
 <script>
 {
+const C=window.HC_CONFIG||{};
 const SH={Jeans:"jeans",Dungarees:"jeans",Tops:"top",Sets:"top",Gowns:"dress",Shoes:"shoe"};
 const CAT=Object.keys(SH);
 const SWATCH={Jeans:"#a9c3e0",Dungarees:"#7f93ad",Tops:"#d9a5bc",Sets:"#e8a0b4",Gowns:"#e0605f",Shoes:"#e2b9a0"};
@@ -323,7 +325,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const EMAIL="ceohopethomas@gmail.com",IG="hope_s_clothes___",WA=String(C.WHATSAPP||"").replace(/\D/g,"");
 const $=s=>document.querySelector(s);
 const st={cat:"All",q:"",size:"",price:"",sort:"feat",sale:false,saved:false};
-const C=window.HC_CONFIG||{};let P=[],loadState="loading";
+let P=[],loadState="loading";
 let bag=[],wish=[];
 try{const s=JSON.parse(localStorage.getItem("hopesclothes2")||"{}");bag=s.bag||[];wish=s.wish||[]}catch(e){}
 const save=()=>{try{localStorage.setItem("hopesclothes2",JSON.stringify({bag,wish}))}catch(e){}};
