@@ -31,9 +31,26 @@ and both `config.js` files point at it. Only step 2 below (adding her number) is
 Every push to `main` updates the live sites within a minute or two.
 
 ## 3. Logging in
-- **WhatsApp number + password**, or **Continue with Google** (ceohopethomas@gmail.com only).
-- Forgot the password? Continue with Google, then **Change password** sets a new one for the phone login.
-- Nobody else can sign in: website sign-ups are blocked, and Google only works for addresses in `public.admins`.
+The admin site (https://timothy7380.github.io/hopes-clothes/admin/) uses **WhatsApp number + password** only.
+She can change her password any time under **Change password**.
 
-Google sign-in needs a Google OAuth client set up once in Supabase → Authentication → Sign In / Providers → Google,
-with `https://timothy7380.github.io/hopes-clothes/admin/` added under Authentication → URL Configuration → Redirect URLs.
+## Resetting a forgotten password (developer)
+In Supabase → SQL editor, set a temporary password, give it to her privately, and ask her to change it straight away:
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('TEMPORARY-PASSWORD', extensions.gen_salt('bf')), updated_at = now()
+where email = '2348072060594@admin.hopesclothes.app';
+```
+
+## Orders
+Customers fill in name, WhatsApp number and delivery city at checkout. The order is saved with an order number
+(like HC-7K3Q9) and the customer then sends it on WhatsApp. In the admin's **Orders** tab she can change the status
+(New → Confirmed → Paid → Shipped → Delivered, or Cancelled), add private notes and message the customer on WhatsApp.
+Prices always come from the product list, never from the customer's browser. One number can place at most 5 orders an hour.
+
+## Security summary
+- Website sign-ups are fully blocked; the only login is her WhatsApp number + password.
+- Products and photos: anyone can view; only the admin can add, change or delete (enforced by the database, not the page).
+- Orders: customers can only create them through `place_order`, which checks items and prices; only the admin can read them.
+- Strict Content-Security-Policy on both pages; the Supabase library is hosted in this repo (`vendor/`), not loaded from a CDN.
+- Admin page: not indexed by search engines, refuses to run inside other sites' frames, signs out after 30 minutes idle.
