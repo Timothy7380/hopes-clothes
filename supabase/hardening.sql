@@ -24,8 +24,8 @@ revoke all on function public.phone_login_email(text) from public, anon, authent
 revoke all on function public.touch_updated_at() from public, anon, authenticated;
 
 -- 4. Only the admin helper and the password change stay callable
-revoke all on function public.is_admin() from public;
-grant execute on function public.is_admin() to anon, authenticated;
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 revoke all on function public.admin_set_phone_password(text) from public, anon;
 grant execute on function public.admin_set_phone_password(text) to authenticated;
 
