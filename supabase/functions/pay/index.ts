@@ -2,7 +2,13 @@
 // The Paystack secret key lives only here (Supabase secret PAYSTACK_SECRET_KEY).
 const PAYSTACK = "https://api.paystack.co";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
-const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const SB_KEY = (() => {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (legacy) return legacy;
+  const raw = Deno.env.get("SUPABASE_SECRET_KEYS") ?? "";
+  try { const v = JSON.parse(raw); return String(Array.isArray(v) ? v[0] : Object.values(v)[0]); } catch { return raw; }
+})();
+const SB_HEADERS: Record<string, string> = SB_KEY.startsWith("sb_") ? { apikey: SB_KEY } : { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` };
 const PSK = Deno.env.get("PAYSTACK_SECRET_KEY") ?? "";
 const ALLOWED = ["https://timothy7380.github.io"];
 
@@ -18,7 +24,7 @@ const json = (body: unknown, status: number, origin: string | null) =>
 const db = async (path: string, init: RequestInit = {}) => {
   const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
     ...init,
-    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "content-type": "application/json", Prefer: "return=representation", ...(init.headers ?? {}) },
+    headers: { ...SB_HEADERS, "content-type": "application/json", Prefer: "return=representation", ...(init.headers ?? {}) },
   });
   if (!r.ok) throw new Error(`db ${r.status}: ${await r.text()}`);
   return r.json();
