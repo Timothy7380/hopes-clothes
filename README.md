@@ -54,3 +54,19 @@ Prices always come from the product list, never from the customer's browser. One
 - Orders: customers can only create them through `place_order`, which checks items and prices; only the admin can read them.
 - Strict Content-Security-Policy on both pages; the Supabase library is hosted in this repo (`vendor/`), not loaded from a CDN.
 - Admin page: not indexed by search engines, refuses to run inside other sites' frames, signs out after 30 minutes idle.
+
+## Paystack payments
+
+Customers pick a delivery zone at checkout, then pay with Paystack. The order is saved first as **Awaiting payment** and becomes **Paid – to ship** only after the server re-checks the payment with Paystack (amount, currency and reference).
+
+| Piece | Where |
+| --- | --- |
+| Delivery fees | Admin → **Delivery fees** tab |
+| `pay` function | Supabase → Edge Functions (JWT verification off) — starts and confirms payments |
+| `paystack-webhook` function | Supabase → Edge Functions (JWT verification off) — backup confirmation if the customer closes the page |
+| Secret key | Supabase → Edge Functions → Secrets → `PAYSTACK_SECRET_KEY` (never in the website files) |
+
+Setup / going live:
+1. In Paystack → Settings → API Keys & Webhooks, copy the secret key (`sk_test_…` while testing, `sk_live_…` when live) into the Supabase secret `PAYSTACK_SECRET_KEY`.
+2. Set the webhook URL there to `https://cqhfthvrrkwqjgnxfgvy.supabase.co/functions/v1/paystack-webhook`.
+3. To go live, just swap the secret to the `sk_live_…` key and set the same webhook URL in Live mode. No code changes needed.
