@@ -7,6 +7,7 @@ Two separate websites that share one Supabase database:
 | `/` (root) | The public shop: browse, filter, wishlist, bag, send order on WhatsApp / Instagram / email | Customers |
 | `admin/` | Login with WhatsApp number + password; add, edit, reorder photos, mark sold out, delete products | The owner only |
 | `supabase/setup.sql` | Tables, photo storage, security rules, phone login | Run once |
+| `supabase/orders.sql` | Orders table + secure checkout function | Run once, after hardening |
 | `supabase/hardening.sql` | Locks things down after setup (no new sign-ups, data limits) | Run once, after setup |
 
 ## 1. Database (Supabase)

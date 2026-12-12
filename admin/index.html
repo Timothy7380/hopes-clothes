@@ -94,6 +94,27 @@ dialog::backdrop{background:#f1e9e3cc}
 .tg label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}
 .tg input{width:22px;height:22px;accent-color:var(--ink)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
+.tabs2{max-width:1100px;margin:auto;display:flex;gap:6px;padding:12px 16px 0}
+.tabs2 button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;display:flex;align-items:center;gap:8px}
+.tabs2 button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nb{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.oc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.oc.new{border-color:var(--coral);box-shadow:0 0 0 2px #e0605f22}
+.oh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.oh h3{font-size:18px}.oh .small{display:block}
+.st{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background-color:#fff;padding:0 40px 0 14px;font-weight:600;font-size:14px}
+.st[data-s=new]{border-color:var(--coral);color:var(--coral)}.st[data-s=paid],.st[data-s=shipped]{border-color:#2f7d55;color:#2f7d55}.st[data-s=delivered]{background-color:var(--greige)}.st[data-s=cancelled]{color:var(--soft);text-decoration:line-through}
+.oit{display:grid;gap:6px}
+.oit div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.oit img,.oit .ni{width:40px;height:50px;border-radius:8px;object-fit:cover;background:var(--greige)}
+.ocus{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.ocus a,.ocus span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--greige);color:var(--ink);text-decoration:none}
+.ocus a.wa2{background:#25D366;color:#fff;font-weight:600}
+.onote{font-size:14px;background:var(--blush);border-radius:12px;padding:8px 12px}
+.oc textarea{width:100%;min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding:8px 12px;font:14px "DM Sans",sans-serif;resize:vertical}
+.of{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.of b{font-size:18px}
+.odel{border:0;background:none;color:var(--coral);font-weight:600;min-height:36px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;max-width:calc(100% - 32px);font-weight:500}
 .toast.on{transform:translate(-50%,0)}
 </style>
@@ -120,11 +141,20 @@ dialog::backdrop{background:#f1e9e3cc}
 
 <div id="appView" hidden>
 <header><div class="hd"><a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a><span class="small">Admin</span><span class="sp"></span><a class="l" id="storeLink" href="#" hidden>View store</a><button class="l" id="pwBtn">Change password</button><button class="l" id="outBtn">Log out</button></div></header>
+<nav class="tabs2" role="tablist"><button role="tab" id="tabP" aria-selected="true">Products</button><button role="tab" id="tabO" aria-selected="false">Orders <b class="nb" id="newBadge" hidden></b></button></nav>
 <main>
+<section id="prodView">
 <div class="top"><div><h1>Products</h1><p class="small" style="margin:4px 0 0">Changes show on the store as soon as you save.</p></div><button class="btn" id="addBtn">+ Add product</button></div>
 <div class="stats" id="stats"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><select id="fcat" aria-label="Category"></select></div>
 <div class="list" id="list"></div>
+</section>
+<section id="ordView" hidden>
+<div class="top"><div><h1>Orders</h1><p class="small" style="margin:4px 0 0">Orders placed on the store. Customers also send them to you on WhatsApp.</p></div><button class="btn ghost" id="oRefresh">Refresh</button></div>
+<div class="stats" id="oStats"></div>
+<div class="tools"><input id="oq" type="search" placeholder="Search name, phone or order number" aria-label="Search orders"><select id="ofilter" aria-label="Status"><option value="open">Open orders</option><option value="">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+<div class="list" id="olist"></div>
+</section>
 </main>
 </div>
 
@@ -151,6 +181,7 @@ dialog::backdrop{background:#f1e9e3cc}
 
 <dialog id="cf"><div class="ed"><h2>Delete this product?</h2><p id="cfT" style="margin:0;font-weight:600"></p><p class="small" style="margin:0">It and all its photos are removed from the store for good.</p><p class="msg" id="cfMsg"></p><div class="acts"><button class="btn red" id="cfYes">Delete</button><button class="btn ghost" data-close>Keep it</button></div></div></dialog>
 
+<dialog id="ocf"><div class="ed"><h2>Delete this order?</h2><p id="ocfT" style="margin:0;font-weight:600"></p><p class="small" style="margin:0">This removes it from your records for good. To keep a record, set it to Cancelled instead.</p><p class="msg" id="ocfMsg"></p><div class="acts"><button class="btn red" id="ocfYes">Delete</button><button class="btn ghost" data-close>Keep it</button></div></div></dialog>
 <dialog id="pw"><form class="ed" id="pwF"><button type="button" class="x" data-close aria-label="Close">✕</button><h2>Change password</h2><p class="small" style="margin:0">This is the password you use with your WhatsApp number.</p><label class="f">New password <span class="small">at least 8 characters</span><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label><label class="f">Repeat new password<input id="pw2" type="password" autocomplete="new-password" required></label><p class="msg" id="pwMsg" aria-live="polite"></p><div class="acts"><button class="btn" id="pwSave">Save password</button></div></form></dialog>
 
 <div class="toast" id="toast" role="status"></div>

@@ -93,7 +93,6 @@ if("sg" in ds){$("#qv").close();$("#sg").showModal()}
 if(ds.dq){const l=bag[+ds.dq];l.q+= +ds.v;if(l.q<1)bag.splice(+ds.dq,1);renderBag()}
 if(ds.rm){bag.splice(+ds.rm,1);renderBag()}
 if(t.id==="clear"){Object.assign(st,{cat:"All",q:"",size:"",price:"",sale:false,saved:false});$("#q").value="";$("#price").value="";renderSizes();render()}
-if(t.id==="copyOrder"){navigator.clipboard.writeText(orderText()).then(()=>toast("Order copied"),()=>toast("Couldn't copy — select the text above instead"))}
 });
 $("#lines").addEventListener("change",e=>{const i=e.target.dataset.sz;if(i!=null){bag[+i].s=e.target.value;renderBag()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
@@ -110,10 +109,41 @@ $("#scrim").onclick=()=>bagOpen(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")bagOpen(false)});
 $("#sgOpen2").onclick=()=>$("#sg").showModal();
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d&&d.id!=="ed")d.close()}));
+let sbc=null;const client=()=>{if(!sbc&&window.supabase&&C.SUPABASE_URL&&!/YOUR_/.test(C.SUPABASE_URL))sbc=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});return sbc};
+const waNum=()=>WA||"2348072060594";
+const saved=()=>{try{return JSON.parse(localStorage.getItem("hc_customer")||"{}")}catch(e){return{}}};
+const remember=o=>{try{localStorage.setItem("hc_customer",JSON.stringify(o))}catch(e){}};
+const waText=(ref,c,lines,total)=>`Hello HOPEs&Clothes, I just placed an order on your website.\n\nOrder: ${ref}\n`+lines.map(l=>`• ${l.name}${l.col?` (${l.col})`:""}, size ${l.s} × ${l.q} — ${N(l.price*l.q)}`).join("\n")+`\n\nSubtotal: ${N(total)}\nName: ${c.name}\nDeliver to: ${c.city}${c.note?`\nNote: ${c.note}`:""}\n\nPlease confirm the delivery fee and payment details.`;
 $("#checkout").onclick=()=>{
-const d=$("#co"),txt=orderText();
-d.innerHTML=`<div class="od"><button class="x" data-close aria-label="Close">${xI}</button><h2>Send your order</h2><p class="small" style="margin-top:0">Send your order to the store on WhatsApp. The store will confirm delivery and payment details. Payment is made before dispatch.</p><pre id="otxt"></pre><div class="acts"><a class="btn" href="https://wa.me/${WA||"2348072060594"}?text=${encodeURIComponent(txt)}">Send on WhatsApp</a><button class="btn ghost" id="copyOrder">Copy order</button></div><p class="small">WhatsApp: 0807 206 0594</p></div>`;
-$("#otxt").textContent=txt;d.showModal()};
+const d=$("#co"),c=saved(),L=live();if(!L.length)return;
+d.innerHTML=`<form class="od" id="coF" novalidate><button type="button" class="x" data-close aria-label="Close">${xI}</button><h2>Checkout</h2>
+<div class="osum">${L.map(l=>{const x=byId(l.id);return `<div class="oli">${pic(x,"oth")}<div><b>${esc(x.name)}</b><span class="small">Size ${esc(l.s)} · Qty ${l.q}</span></div><b>${N(x.price*l.q)}</b></div>`}).join("")}<div class="row tot"><span>Subtotal</span><span>${N(sub())}</span></div><p class="small" style="margin:0">Delivery fee is confirmed by the store on WhatsApp. Payment before dispatch.</p></div>
+<label class="fld">Full name<input id="cName" autocomplete="name" maxlength="80" required></label>
+<label class="fld">WhatsApp number<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="080X XXX XXXX" required></label>
+<label class="fld">Delivery city / state (and country if outside Nigeria)<input id="cCity" autocomplete="address-level2" maxlength="80" required></label>
+<label class="fld">Note for the store <span class="small">optional</span><textarea id="cNote" rows="2" maxlength="300"></textarea></label>
+<p class="msg" id="coMsg" aria-live="polite"></p>
+<button class="btn" id="coBtn" style="width:100%">Place order</button>
+<p class="small" style="margin:0;text-align:center">Next, you'll send the order to the store on WhatsApp to confirm.</p></form>`;
+$("#cName").value=c.name||"";$("#cPhone").value=c.phone||"";$("#cCity").value=c.city||"";
+d.showModal();
+$("#coF").addEventListener("submit",async e=>{e.preventDefault();const m=$("#coMsg");m.textContent="";
+const cu={name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),city:$("#cCity").value.trim(),note:$("#cNote").value.trim()};
+if(cu.name.length<2){m.textContent="Please enter your name.";$("#cName").focus();return}
+if(cu.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your WhatsApp number.";$("#cPhone").focus();return}
+if(cu.city.length<2){m.textContent="Please enter your delivery city.";$("#cCity").focus();return}
+const sb=client();const lines=live().map(l=>{const x=byId(l.id);return{id:l.id,s:l.s,q:l.q,name:x.name,col:x.col,price:x.price}});
+$("#coBtn").disabled=true;$("#coBtn").textContent="Placing order…";
+let ref=null,total=sub(),err=null;
+try{if(!sb)throw new Error("offline");const {data,error}=await sb.rpc("place_order",{p_items:lines.map(l=>({id:l.id,size:l.s,qty:l.q})),p_name:cu.name,p_phone:cu.phone,p_city:cu.city,p_note:cu.note});if(error)throw error;ref=data.ref;total=data.subtotal}catch(x){err=x}
+$("#coBtn").disabled=false;$("#coBtn").textContent="Place order";
+if(err){const msg=(err&&err.message)||"";m.innerHTML="";m.append(/fetch|offline|network/i.test(msg)?"Couldn't reach the store right now. ":msg+" ");const a=document.createElement("a");a.href=`https://wa.me/${waNum()}?text=${encodeURIComponent(waText("(not saved)",cu,lines,total))}`;a.target="_blank";a.rel="noopener";a.textContent="Send it on WhatsApp instead";m.append(a);return}
+remember({name:cu.name,phone:cu.phone,city:cu.city});
+const link=`https://wa.me/${waNum()}?text=${encodeURIComponent(waText(ref,cu,lines,total))}`;
+bag=[];renderBag();bagOpen(false);
+d.innerHTML=`<div class="od done2"><button class="x" data-close aria-label="Close">${xI}</button><div class="ok2" aria-hidden="true">✓</div><h2>Order received</h2><p style="margin:0">Your order number is <b id="oRef"></b></p><p class="small" style="margin:0">One last step: send it to the store on WhatsApp so she can confirm your delivery fee and payment details.</p><a class="btn wab" id="oWa" target="_blank" rel="noopener">Send order on WhatsApp</a></div>`;
+$("#oRef").textContent=ref;$("#oWa").href=link;});
+};
 
 render();renderCats();renderBag();
 const timer=setTimeout(()=>{if(loadState==="loading"){loadState="slow";render()}},10000);

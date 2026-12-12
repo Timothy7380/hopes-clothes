@@ -22,7 +22,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(
 async function enter(){
 const {data}=await sb.rpc("is_admin");
 if(data!==true){await sb.auth.signOut();$("#lMsg").textContent="This account doesn't have admin access.";return}
-$("#authView").hidden=true;$("#appView").hidden=false;loadProducts();
+$("#authView").hidden=true;$("#appView").hidden=false;loadProducts();loadOrders();
 }
 $("#loginF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#lMsg");m.className="msg";m.textContent="";
 const phone=$("#lPhone").value,pass=$("#lPass").value;if(phone.replace(/\D/g,"").length<10){m.textContent="Enter your full WhatsApp number.";return}
@@ -115,6 +115,45 @@ document.querySelectorAll("dialog").forEach(dl=>dl.addEventListener("click",e=>{
 
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)enter()});
 
+
+/* ---- orders ---- */
+let O=[],oTimer=null,delOrder=null;
+const STATUS=[["new","New"],["confirmed","Confirmed"],["paid","Paid"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
+const when=t=>{const d=new Date(t);return d.toLocaleDateString("en-NG",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-NG",{hour:"numeric",minute:"2-digit"})};
+const showTab=w=>{const o=w==="o";$("#tabP").setAttribute("aria-selected",!o);$("#tabO").setAttribute("aria-selected",o);$("#prodView").hidden=o;$("#ordView").hidden=!o;if(o)loadOrders()};
+$("#tabP").onclick=()=>showTab("p");$("#tabO").onclick=()=>showTab("o");
+async function loadOrders(quiet){
+if(!quiet)$("#olist").innerHTML=`<p class="small">Loading orders…</p>`;
+const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(500);
+if(error){$("#olist").innerHTML=`<div class="empty"><h3>Couldn't load orders</h3><p class="small">${esc(friendly(error))}</p></div>`;return}
+O=data||[];drawOrders();
+clearTimeout(oTimer);oTimer=setTimeout(()=>{if(!$("#appView").hidden&&!document.hidden)loadOrders(true)},60000);
+}
+function drawOrders(){
+const nNew=O.filter(o=>o.status==="new").length;$("#newBadge").textContent=nNew;$("#newBadge").hidden=!nNew;
+const today=new Date();today.setHours(0,0,0,0);const month=new Date(today.getFullYear(),today.getMonth(),1);
+const sold=O.filter(o=>["paid","shipped","delivered"].includes(o.status)&&new Date(o.created_at)>=month).reduce((s,o)=>s+o.subtotal,0);
+$("#oStats").innerHTML=[["New",nNew],["Today",O.filter(o=>new Date(o.created_at)>=today).length],["To ship",O.filter(o=>o.status==="paid").length],["Paid this month",N(sold)]].map(([l,v])=>`<div><b>${esc(v)}</b>${l}</div>`).join("");
+const f=$("#ofilter").value,q=$("#oq").value.trim().toLowerCase();
+const r=O.filter(o=>(f==="open"?!["delivered","cancelled"].includes(o.status):!f||o.status===f)&&(!q||[o.ref,o.customer_name,o.customer_phone,o.delivery_city].join(" ").toLowerCase().includes(q)));
+$("#olist").innerHTML=!O.length?`<div class="empty"><h3>No orders yet</h3><p class="small">When a customer checks out on the store, the order shows up here.</p></div>`:!r.length?`<div class="empty"><h3>Nothing here</h3><p class="small">Try "All orders".</p></div>`:r.map(o=>{
+const items=Array.isArray(o.items)?o.items:[];
+return `<article class="oc ${o.status==="new"?"new":""}"><div class="oh"><div><h3>${esc(o.ref)}</h3><span class="small">${esc(when(o.created_at))}</span></div><select class="st" data-st="${esc(o.id)}" data-s="${esc(o.status)}" aria-label="Status for ${esc(o.ref)}">${STATUS.map(([v,l])=>`<option value="${v}" ${v===o.status?"selected":""}>${l}</option>`).join("")}</select></div>
+<div class="ocus"><span>${esc(o.customer_name)}</span><a class="wa2" href="https://wa.me/${encodeURIComponent(o.customer_phone)}?text=${encodeURIComponent("Hello "+o.customer_name+", this is HOPEs&Clothes about your order "+o.ref+".")}" target="_blank" rel="noopener">WhatsApp +${esc(o.customer_phone)}</a><span>Deliver to: ${esc(o.delivery_city)}</span></div>
+<div class="oit">${items.map(i=>`<div>${i.image?`<img src="${pubUrl(i.image)}" alt="" loading="lazy">`:`<span class="ni"></span>`}<span><b>${esc(i.name)}</b><br><span class="small">${esc([i.colour,"Size "+i.size,"× "+i.qty].filter(Boolean).join(" · "))}</span></span><span>${N((+i.price||0)*(+i.qty||0))}</span></div>`).join("")}</div>
+${o.note?`<div class="onote"><b>Customer note:</b> ${esc(o.note)}</div>`:""}
+<textarea data-an="${esc(o.id)}" maxlength="500" placeholder="Private note (delivery fee, tracking number…)">${esc(o.admin_note)}</textarea>
+<div class="of"><b>${N(o.subtotal)} <span class="small">+ delivery</span></b><button class="odel" data-od="${esc(o.id)}">Delete</button></div></article>`}).join("");
+}
+$("#oq").oninput=drawOrders;$("#ofilter").onchange=drawOrders;$("#oRefresh").onclick=()=>loadOrders();
+$("#olist").addEventListener("change",async e=>{const s=e.target.closest("[data-st]");if(!s)return;const o=O.find(x=>x.id===s.dataset.st);const prev=o.status;s.disabled=true;
+const {error}=await sb.from("orders").update({status:s.value}).eq("id",o.id);s.disabled=false;
+if(error){s.value=prev;toast("Couldn't update: "+friendly(error));return}o.status=s.value;toast(`${o.ref} marked ${s.options[s.selectedIndex].text.toLowerCase()}`);drawOrders()});
+$("#olist").addEventListener("focusout",async e=>{const t=e.target.closest("[data-an]");if(!t)return;const o=O.find(x=>x.id===t.dataset.an);const v=t.value.trim();if(v===(o.admin_note||""))return;
+const {error}=await sb.from("orders").update({admin_note:v}).eq("id",o.id);if(error){toast("Couldn't save note: "+friendly(error));return}o.admin_note=v;toast("Note saved")});
+$("#olist").addEventListener("click",e=>{const b=e.target.closest("[data-od]");if(!b)return;delOrder=b.dataset.od;const o=O.find(x=>x.id===delOrder);$("#ocfT").textContent=o?`${o.ref} · ${o.customer_name}`:"";$("#ocfMsg").textContent="";$("#ocf").showModal()});
+$("#ocfYes").onclick=async()=>{$("#ocfYes").disabled=true;const {error}=await sb.from("orders").delete().eq("id",delOrder);$("#ocfYes").disabled=false;if(error){$("#ocfMsg").textContent=friendly(error);return}O=O.filter(o=>o.id!==delOrder);$("#ocf").close();drawOrders();toast("Order deleted")};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#appView").hidden)loadOrders(true)});
 /* Sign out automatically after 30 minutes without activity */
 let idleT;const IDLE=30*60*1000;
 const bump=()=>{clearTimeout(idleT);idleT=setTimeout(async()=>{if(sb&&!$("#appView").hidden){await sb.auth.signOut();alertIdle()}},IDLE)};

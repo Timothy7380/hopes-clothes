@@ -321,6 +321,19 @@ th{background:var(--pink)}
 </aside>
 <dialog id="qv"></dialog>
 <dialog id="sg"><div class="sg"><button class="x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2>Size guide</h2><p class="small">General body measurements in centimetres. Message the store to confirm the fit of a specific piece.</p><div class="scroll"><table><thead><tr><th>Size</th><th>UK</th><th>Bust</th><th>Waist</th><th>Hips</th></tr></thead><tbody id="sgBody"></tbody></table></div><p class="small">Shoes are in EU sizes 37 to 42.</p></div></dialog>
+<style>
+.osum{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:34vh;overflow:auto}
+.oli{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.oli .oth{width:44px;height:54px;border-radius:8px;object-fit:cover;display:block}
+.oli div{display:grid}.oli div b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld{display:grid;gap:5px;font-weight:600;font-size:14px}
+.fld input,.fld textarea{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px 12px;font:16px "DM Sans",sans-serif}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--ink)}
+#co .od{display:grid;gap:12px}
+.msg{min-height:18px;margin:0;color:var(--coral);font-size:14px}.msg a{color:var(--ink);font-weight:700}
+.done2{text-align:center;justify-items:center}.ok2{width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700}
+.wab{background:#25D366;width:100%}.wab:hover{background:#1ebe5b}
+</style>
 <dialog id="co"></dialog>
 
 <div class="toast" id="toast" role="status"></div>
