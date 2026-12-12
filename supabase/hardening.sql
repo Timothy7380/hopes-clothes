@@ -3,20 +3,16 @@
 -- 1. The one-time setup is finished: remove it so nobody can try codes against it
 drop function if exists public.setup_admin(text, text, text);
 
--- 2. New accounts: only Google sign-ins for addresses on the admin list.
---    Email/password sign-ups are refused for everyone, even listed addresses.
+-- 2. No new accounts can be created from outside (phone + password login only)
 create or replace function public.block_public_signups()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if coalesce(current_setting('app.admin_setup', true), '') = 'on' then
     return new;  -- manual creation from the SQL editor only
   end if;
-  if coalesce(new.raw_app_meta_data ->> 'provider', '') = 'google'
-     and exists (select 1 from public.admins where email = lower(new.email)) then
-    return new;
-  end if;
   raise exception 'Sign-ups are closed';
 end $$;
+delete from public.admins where email not like '%@admin.hopesclothes.app';
 revoke all on function public.block_public_signups() from public, anon, authenticated;
 
 -- 3. Helper functions the website never needs to call

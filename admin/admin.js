@@ -27,7 +27,6 @@ $("#authView").hidden=true;$("#appView").hidden=false;loadProducts();loadOrders(
 $("#loginF").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;const m=$("#lMsg");m.className="msg";m.textContent="";
 const phone=$("#lPhone").value,pass=$("#lPass").value;if(phone.replace(/\D/g,"").length<10){m.textContent="Enter your full WhatsApp number.";return}
 $("#lBtn").disabled=true;try{const {error}=await sb.auth.signInWithPassword({email:phoneEmail(phone),password:pass});if(error)throw error;$("#lPass").value="";await enter()}catch(err){m.textContent=friendly(err)}finally{$("#lBtn").disabled=false}});
-$("#gBtn").onclick=async()=>{if(!sb)return;$("#lMsg").textContent="";const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)$("#lMsg").textContent=/provider is not enabled|Unsupported provider/i.test(error.message)?"Google sign-in isn't switched on yet. Use your phone number for now.":friendly(error)};
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 /* ---- products ---- */

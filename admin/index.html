@@ -37,9 +37,6 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var
 .auth{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(180deg,var(--pink),var(--blush))}
 .box{width:min(420px,100%);background:#fff;border-radius:26px;padding:28px 24px;display:grid;gap:14px;box-shadow:0 10px 40px #1a141410}
 .box h1{font-size:30px}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}
-.gbtn:hover{border-color:var(--ink)}
-.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw{position:relative}
 .pw input{width:100%;padding-right:64px!important}
 .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;border:0;background:none;color:var(--soft);font-weight:600}
@@ -126,14 +123,12 @@ dialog::backdrop{background:#f1e9e3cc}
 <a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a>
 <h1 id="authTitle">Admin login</h1>
 
-<button type="button" class="gbtn" id="gBtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
-<div class="or"><span>or use your phone number</span></div>
 <form id="loginF" class="box" style="padding:0;box-shadow:none">
 <label class="f">WhatsApp number<input id="lPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+234 80X XXX XXXX" required></label>
 <label class="f">Password<span class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" data-eye="lPass">Show</button></span></label>
 <p class="msg" id="lMsg" aria-live="polite"></p>
 <button class="btn" id="lBtn">Log in</button>
-<p class="small" style="margin:0">Forgot your password? Continue with Google, then use <b>Change password</b>.</p>
+<p class="small" style="margin:0">Forgot your password? Ask your web developer to reset it.</p>
 </form>
 
 </div>

@@ -144,7 +144,7 @@ revoke all on function public.block_public_signups() from public, anon, authenti
 -- Add the owner (run once, with her number and a setup code you give her):
 -- insert into public.admins (email, setup_code_hash)
 -- values (public.phone_login_email('+234 80X XXX XXXX'), extensions.crypt('SETUP-CODE', extensions.gen_salt('bf')));
--- Allow sign-ups only for addresses on the admin list (used by Google sign-in)
+-- (superseded by hardening.sql: sign-ups are fully closed)
 create or replace function public.block_public_signups()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -155,8 +155,6 @@ begin
   raise exception 'Sign-ups are closed';
 end $$;
 
--- Her Google account may sign in to the admin site
-insert into public.admins (email) values ('ceohopethomas@gmail.com') on conflict (email) do nothing;
 
 -- A signed-in admin can set a new password for the phone login
 create or replace function public.admin_set_phone_password(p_password text)
