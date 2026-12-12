@@ -73,7 +73,6 @@ $("#qv").innerHTML=`<div class="qv"><div>${ims.length?`<img class="big" src="${i
 if(!$("#qv").open)$("#qv").showModal();
 }
 const bagOpen=o=>{$("#drawer").classList.toggle("on",o);$("#scrim").classList.toggle("on",o);$("#drawer").setAttribute("aria-hidden",!o);if(o)$("#closeBag").focus()};
-const orderText=()=>"Hello HOPEs&Clothes, I'd like to order:\n"+live().map(l=>{const x=byId(l.id);return `• ${x.name}${x.col?` (${x.col})`:""}, size ${l.s} × ${l.q} — ${N(x.price*l.q)}`}).join("\n")+`\n\nSubtotal: ${N(sub())}\nDelivery to: (your city and country)\nName and phone: `;
 
 document.addEventListener("click",e=>{
 const t=e.target.closest("button,a");if(!t)return;
@@ -113,36 +112,69 @@ let sbc=null;const client=()=>{if(!sbc&&window.supabase&&C.SUPABASE_URL&&!/YOUR_
 const waNum=()=>WA||"2348072060594";
 const saved=()=>{try{return JSON.parse(localStorage.getItem("hc_customer")||"{}")}catch(e){return{}}};
 const remember=o=>{try{localStorage.setItem("hc_customer",JSON.stringify(o))}catch(e){}};
-const waText=(ref,c,lines,total)=>`Hello HOPEs&Clothes, I just placed an order on your website.\n\nOrder: ${ref}\n`+lines.map(l=>`• ${l.name}${l.col?` (${l.col})`:""}, size ${l.s} × ${l.q} — ${N(l.price*l.q)}`).join("\n")+`\n\nSubtotal: ${N(total)}\nName: ${c.name}\nDeliver to: ${c.city}${c.note?`\nNote: ${c.note}`:""}\n\nPlease confirm the delivery fee and payment details.`;
-$("#checkout").onclick=()=>{
+let ZONES=null;
+async function loadZones(){if(ZONES)return ZONES;const sb=client();if(!sb)return[];const {data}=await sb.from("delivery_zones").select("id,name,fee").eq("active",true).order("sort");ZONES=data||[];return ZONES}
+const payFn=async(action,ref)=>{const sb=client();const {data,error}=await sb.functions.invoke("pay",{body:{action,ref}});if(error){let m="";try{m=(await error.context.json()).error}catch(e){}throw new Error(m||error.message||"Payment service unavailable")}return data};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function coView(html){const d=$("#co");d.innerHTML=`<div class="od done2"><button class="x" data-close aria-label="Close">${xI}</button>${html}</div>`;if(!d.open)d.showModal()}
+async function confirmPayment(ref,total){
+coView(`<div class="spin" aria-hidden="true"></div><h2>Confirming payment…</h2><p class="small" style="margin:0">Please don't close this page.</p>`);
+for(let k=0;k<8;k++){try{const r=await payFn("verify",ref);if(r&&r.paid)return paidView(ref,total)}catch(e){}await sleep(k<3?1500:3000)}
+coView(`<h2>Payment is being confirmed</h2><p style="margin:0">Your order number is <b id="oRef"></b>.</p><p class="small" style="margin:0">If you were charged, the store will see your payment shortly. You can message the store on WhatsApp with your order number.</p><a class="btn wab" id="oWa" target="_blank" rel="noopener">Message the store</a>`);
+$("#oRef").textContent=ref;$("#oWa").href=`https://wa.me/${waNum()}?text=${encodeURIComponent("Hello HOPEs&Clothes, I just paid for order "+ref+" on your website.")}`;
+}
+function paidView(ref,total){
+bag=[];renderBag();bagOpen(false);
+coView(`<div class="ok2" aria-hidden="true">✓</div><h2>Payment received</h2><p style="margin:0">Thank you! Your order number is <b id="oRef"></b>.</p><p class="small" style="margin:0">You paid <b id="oTot"></b>. The store will prepare your order and contact you on WhatsApp about delivery.</p><a class="btn wab" id="oWa" target="_blank" rel="noopener">Message the store (optional)</a>`);
+$("#oRef").textContent=ref;$("#oTot").textContent=N(total);$("#oWa").href=`https://wa.me/${waNum()}?text=${encodeURIComponent("Hello HOPEs&Clothes, I just paid for order "+ref+" on your website.")}`;
+}
+async function startPayment(ref,total){
+let res;try{res=await payFn("init",ref)}catch(e){return payFailed(ref,total,e.message)}
+if(res&&res.paid)return paidView(ref,total);
+if(!window.PaystackPop)return payFailed(ref,total,"The payment window couldn't load. Check your connection and try again.");
+const d=$("#co");if(d.open)d.close();
+try{new PaystackPop().resumeTransaction(res.access_code,{onSuccess:()=>confirmPayment(ref,total),onCancel:()=>payFailed(ref,total,"Payment was cancelled."),onError:e=>payFailed(ref,total,(e&&e.message)||"Payment couldn't start.")})}
+catch(e){payFailed(ref,total,"The payment window couldn't open.")}
+}
+function payFailed(ref,total,why){
+coView(`<h2>Payment not completed</h2><p style="margin:0" id="pfWhy"></p><p class="small" style="margin:0">Your order <b id="oRef"></b> is saved but not paid yet.</p><button class="btn" id="retryPay" style="width:100%">Try payment again</button>`);
+$("#pfWhy").textContent=why;$("#oRef").textContent=ref;$("#retryPay").onclick=()=>{$("#retryPay").disabled=true;startPayment(ref,total)};
+}
+$("#checkout").onclick=async()=>{
 const d=$("#co"),c=saved(),L=live();if(!L.length)return;
+d.innerHTML=`<div class="od done2"><div class="spin" aria-hidden="true"></div><p class="small">Loading checkout…</p></div>`;d.showModal();
+const zones=await loadZones();const subT=sub();
 d.innerHTML=`<form class="od" id="coF" novalidate><button type="button" class="x" data-close aria-label="Close">${xI}</button><h2>Checkout</h2>
-<div class="osum">${L.map(l=>{const x=byId(l.id);return `<div class="oli">${pic(x,"oth")}<div><b>${esc(x.name)}</b><span class="small">Size ${esc(l.s)} · Qty ${l.q}</span></div><b>${N(x.price*l.q)}</b></div>`}).join("")}<div class="row tot"><span>Subtotal</span><span>${N(sub())}</span></div><p class="small" style="margin:0">Delivery fee is confirmed by the store on WhatsApp. Payment before dispatch.</p></div>
+<div class="osum">${L.map(l=>{const x=byId(l.id);return `<div class="oli">${pic(x,"oth")}<div><b>${esc(x.name)}</b><span class="small">Size ${esc(l.s)} · Qty ${l.q}</span></div><b>${N(x.price*l.q)}</b></div>`}).join("")}
+<div class="row"><span>Subtotal</span><span>${N(subT)}</span></div><div class="row"><span>Delivery</span><span id="cFee">Choose area</span></div><div class="row tot"><span>Total</span><span id="cTot">${N(subT)}</span></div></div>
 <label class="fld">Full name<input id="cName" autocomplete="name" maxlength="80" required></label>
 <label class="fld">WhatsApp number<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="080X XXX XXXX" required></label>
-<label class="fld">Delivery city / state (and country if outside Nigeria)<input id="cCity" autocomplete="address-level2" maxlength="80" required></label>
+<label class="fld">Email <span class="small">for your payment receipt</span><input id="cEmail" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label>
+<label class="fld">Delivery area<select id="cZone" required><option value="">Choose your area</option>${zones.map(z=>`<option value="${esc(z.id)}" data-fee="${+z.fee||0}">${esc(z.name)} — ${N(z.fee)}</option>`).join("")}</select></label>
+<label class="fld">Delivery address<textarea id="cAddr" rows="2" maxlength="200" autocomplete="street-address" placeholder="House number, street, area, city"></textarea></label>
 <label class="fld">Note for the store <span class="small">optional</span><textarea id="cNote" rows="2" maxlength="300"></textarea></label>
 <p class="msg" id="coMsg" aria-live="polite"></p>
-<button class="btn" id="coBtn" style="width:100%">Place order</button>
-<p class="small" style="margin:0;text-align:center">Next, you'll send the order to the store on WhatsApp to confirm.</p></form>`;
-$("#cName").value=c.name||"";$("#cPhone").value=c.phone||"";$("#cCity").value=c.city||"";
-d.showModal();
+<button class="btn" id="coBtn" style="width:100%">Pay ${N(subT)}</button>
+<p class="pays">Secured by Paystack · card, bank transfer or USSD</p></form>`;
+$("#cName").value=c.name||"";$("#cPhone").value=c.phone||"";$("#cEmail").value=c.email||"";$("#cAddr").value=c.addr||"";
+if(c.zone&&zones.some(z=>z.id===c.zone))$("#cZone").value=c.zone;
+const upd=()=>{const o=$("#cZone").selectedOptions[0];const fee=o&&o.value?+o.dataset.fee:null;$("#cFee").textContent=fee==null?"Choose area":N(fee);const t=subT+(fee||0);$("#cTot").textContent=N(t);$("#coBtn").textContent="Pay "+N(t)};
+$("#cZone").onchange=upd;upd();
 $("#coF").addEventListener("submit",async e=>{e.preventDefault();const m=$("#coMsg");m.textContent="";
-const cu={name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),city:$("#cCity").value.trim(),note:$("#cNote").value.trim()};
+const cu={name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),email:$("#cEmail").value.trim(),zone:$("#cZone").value,addr:$("#cAddr").value.trim(),note:$("#cNote").value.trim()};
 if(cu.name.length<2){m.textContent="Please enter your name.";$("#cName").focus();return}
 if(cu.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your WhatsApp number.";$("#cPhone").focus();return}
-if(cu.city.length<2){m.textContent="Please enter your delivery city.";$("#cCity").focus();return}
-const sb=client();const lines=live().map(l=>{const x=byId(l.id);return{id:l.id,s:l.s,q:l.q,name:x.name,col:x.col,price:x.price}});
-$("#coBtn").disabled=true;$("#coBtn").textContent="Placing order…";
-let ref=null,total=sub(),err=null;
-try{if(!sb)throw new Error("offline");const {data,error}=await sb.rpc("place_order",{p_items:lines.map(l=>({id:l.id,size:l.s,qty:l.q})),p_name:cu.name,p_phone:cu.phone,p_city:cu.city,p_note:cu.note});if(error)throw error;ref=data.ref;total=data.subtotal}catch(x){err=x}
-$("#coBtn").disabled=false;$("#coBtn").textContent="Place order";
-if(err){const msg=(err&&err.message)||"";m.innerHTML="";m.append(/fetch|offline|network/i.test(msg)?"Couldn't reach the store right now. ":msg+" ");const a=document.createElement("a");a.href=`https://wa.me/${waNum()}?text=${encodeURIComponent(waText("(not saved)",cu,lines,total))}`;a.target="_blank";a.rel="noopener";a.textContent="Send it on WhatsApp instead";m.append(a);return}
-remember({name:cu.name,phone:cu.phone,city:cu.city});
-const link=`https://wa.me/${waNum()}?text=${encodeURIComponent(waText(ref,cu,lines,total))}`;
-bag=[];renderBag();bagOpen(false);
-d.innerHTML=`<div class="od done2"><button class="x" data-close aria-label="Close">${xI}</button><div class="ok2" aria-hidden="true">✓</div><h2>Order received</h2><p style="margin:0">Your order number is <b id="oRef"></b></p><p class="small" style="margin:0">One last step: send it to the store on WhatsApp so she can confirm your delivery fee and payment details.</p><a class="btn wab" id="oWa" target="_blank" rel="noopener">Send order on WhatsApp</a></div>`;
-$("#oRef").textContent=ref;$("#oWa").href=link;});
+if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(cu.email)){m.textContent="Please enter a valid email for your receipt.";$("#cEmail").focus();return}
+if(!cu.zone){m.textContent="Please choose your delivery area.";$("#cZone").focus();return}
+if(cu.addr.length<5){m.textContent="Please enter your delivery address.";$("#cAddr").focus();return}
+const sb=client();if(!sb){m.textContent="Couldn't reach the store. Please try again.";return}
+$("#coBtn").disabled=true;$("#coBtn").textContent="Please wait…";
+const {data,error}=await sb.rpc("place_order",{p_items:live().map(l=>({id:l.id,size:l.s,qty:l.q})),p_name:cu.name,p_phone:cu.phone,p_email:cu.email,p_zone:cu.zone,p_address:cu.addr,p_note:cu.note});
+$("#coBtn").disabled=false;upd();
+if(error){m.textContent=/fetch|network/i.test(error.message||"")?"Couldn't reach the store. Please check your connection.":(error.message||"Something went wrong.");return}
+remember({name:cu.name,phone:cu.phone,email:cu.email,zone:cu.zone,addr:cu.addr});
+startPayment(data.ref,data.total);
+});
 };
 
 render();renderCats();renderBag();

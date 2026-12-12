@@ -95,6 +95,13 @@ dialog::backdrop{background:#f1e9e3cc}
 .tabs2 button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;display:flex;align-items:center;gap:8px}
 .tabs2 button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nb{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.pb{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}.pb.y{background:#2f7d55;color:#fff}.pb.n{background:var(--greige);color:var(--soft)}
+.zr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.zr input{min-height:42px;border-radius:10px;border:1.5px solid var(--line);padding:0 10px;font-size:16px}
+.zr .zn,.zr #zName{flex:1;min-width:160px}.zf{display:flex;align-items:center;gap:4px;font-weight:600}.zf input{width:120px}
+.za{display:flex;align-items:center;gap:6px;font-size:14px}
+.zr button.zs,.zr button.zd{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600}.zr .zd{color:var(--coral)}
+.zadd{margin-top:14px;border-style:dashed}
 .oc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
 .oc.new{border-color:var(--coral);box-shadow:0 0 0 2px #e0605f22}
 .oh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -136,7 +143,7 @@ dialog::backdrop{background:#f1e9e3cc}
 
 <div id="appView" hidden>
 <header><div class="hd"><a class="logo" href="#">HOPEs<i>&amp;</i>Clothes</a><span class="small">Admin</span><span class="sp"></span><a class="l" id="storeLink" href="#" hidden>View store</a><button class="l" id="pwBtn">Change password</button><button class="l" id="outBtn">Log out</button></div></header>
-<nav class="tabs2" role="tablist"><button role="tab" id="tabP" aria-selected="true">Products</button><button role="tab" id="tabO" aria-selected="false">Orders <b class="nb" id="newBadge" hidden></b></button></nav>
+<nav class="tabs2" role="tablist"><button role="tab" id="tabP" aria-selected="true">Products</button><button role="tab" id="tabO" aria-selected="false">Orders <b class="nb" id="newBadge" hidden></b></button><button role="tab" id="tabZ" aria-selected="false">Delivery fees</button></nav>
 <main>
 <section id="prodView">
 <div class="top"><div><h1>Products</h1><p class="small" style="margin:4px 0 0">Changes show on the store as soon as you save.</p></div><button class="btn" id="addBtn">+ Add product</button></div>
@@ -145,10 +152,15 @@ dialog::backdrop{background:#f1e9e3cc}
 <div class="list" id="list"></div>
 </section>
 <section id="ordView" hidden>
-<div class="top"><div><h1>Orders</h1><p class="small" style="margin:4px 0 0">Orders placed on the store. Customers also send them to you on WhatsApp.</p></div><button class="btn ghost" id="oRefresh">Refresh</button></div>
+<div class="top"><div><h1>Orders</h1><p class="small" style="margin:4px 0 0">Orders are marked Paid automatically once Paystack confirms the payment.</p></div><button class="btn ghost" id="oRefresh">Refresh</button></div>
 <div class="stats" id="oStats"></div>
-<div class="tools"><input id="oq" type="search" placeholder="Search name, phone or order number" aria-label="Search orders"><select id="ofilter" aria-label="Status"><option value="open">Open orders</option><option value="">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+<div class="tools"><input id="oq" type="search" placeholder="Search name, phone or order number" aria-label="Search orders"><select id="ofilter" aria-label="Status"><option value="open">Open orders (paid, not delivered)</option><option value="">All orders</option><option value="paid">Paid – to ship</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="awaiting_payment">Awaiting payment</option><option value="cancelled">Cancelled</option></select></div>
 <div class="list" id="olist"></div>
+</section>
+<section id="zoneView" hidden>
+<div class="top"><div><h1>Delivery fees</h1><p class="small" style="margin:4px 0 0">Customers choose one of these areas at checkout, and the fee is added to their total.</p></div></div>
+<div class="list" id="zlist"></div>
+<div class="zr zadd"><input id="zName" maxlength="60" placeholder="New area, e.g. Abuja" aria-label="New area name"><label class="zf">₦<input id="zFee" type="number" min="0" step="100" inputmode="numeric" placeholder="Fee" aria-label="New area fee"></label><button class="btn" id="zAdd">Add area</button></div>
 </section>
 </main>
 </div>

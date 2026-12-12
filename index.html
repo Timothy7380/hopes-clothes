@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cqhfthvrrkwqjgnxfgvy.supabase.co; connect-src https://cqhfthvrrkwqjgnxfgvy.supabase.co wss://cqhfthvrrkwqjgnxfgvy.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://js.paystack.co https://paystack.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.paystack.co https://*.paystack.com; font-src https://fonts.gstatic.com https://*.paystack.co https://*.paystack.com; img-src 'self' data: https://cqhfthvrrkwqjgnxfgvy.supabase.co https://*.paystack.co https://*.paystack.com; connect-src https://cqhfthvrrkwqjgnxfgvy.supabase.co wss://cqhfthvrrkwqjgnxfgvy.supabase.co https://api.paystack.co https://*.paystack.co https://*.paystack.com; frame-src https://checkout.paystack.com https://*.paystack.co https://*.paystack.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%231a1414%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2730%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EH%3Ctspan fill=%27%23e0605f%27%3E%26amp;%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +65,7 @@ nav a:hover{border-color:var(--berry)}
 @media(min-width:861px) and (max-width:1100px){nav{gap:14px;font-size:15px}.logo{font-size:24px}}
 @media(max-width:860px){nav{order:4;flex-basis:100%;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px}nav a:hover{border-color:var(--ink)}.srch{order:3;max-width:none;flex-basis:100%}html{scroll-padding-top:170px}}
 </style>
-<div class="promo" aria-label="Store notices"><div><span>Worldwide delivery from Lagos</span><span>Orders on WhatsApp only: 0807 206 0594</span><span>Payment before dispatch · no payment on delivery</span><span>New jeans and wears in store</span></div></div>
+<div class="promo" aria-label="Store notices"><div><span>Worldwide delivery from Lagos</span><span>Pay securely online with Paystack</span><span>Enquiries on WhatsApp: 0807 206 0594</span><span>Payment before dispatch · no payment on delivery</span><span>New jeans and wears in store</span></div></div>
 <header>
 <div class="hd">
 <a class="logo" href="#top">HOPEs<i>&amp;</i>Clothes</a>
@@ -111,7 +111,7 @@ nav a:hover{border-color:var(--berry)}
 <div class="txt">
 <div class="kick">Online store in Lagos · Worldwide delivery</div>
 <h1>Your jeans and wears shopper</h1>
-<p>Luxe denim, dungarees, tops, two-piece sets, gowns and shoes. Pick your pieces, choose your size and send your order straight to the store on WhatsApp.</p>
+<p>Luxe denim, dungarees, tops, two-piece sets, gowns and shoes. Pick your pieces, choose your size and pay securely online with card, bank transfer or USSD.</p>
 <div class="acts"><a class="btn" href="#shop" data-nav="All">Shop now</a><a class="btn ghost" href="https://www.instagram.com/hope_s_clothes___/">See us on Instagram</a></div>
 <div class="stats"><div><b>24/7</b>always active</div><div><b>Worldwide</b>delivery</div></div>
 </div>
@@ -207,9 +207,9 @@ select::-ms-expand{display:none}
 <div class="wrap">
 <div class="sh"><h2>How ordering works</h2></div>
 <div class="pg">
-<div><b>Send your bag</b><p>Add pieces, then send the whole order to the store on WhatsApp in one tap.</p></div>
-<div><b>Pay before dispatch</b><p>Payment on delivery isn't available. Your order ships once payment is confirmed.</p></div>
-<div><b>Worldwide delivery</b><p>Based in Lagos, delivering across Nigeria and abroad. The fee is confirmed with your order.</p></div>
+<div><b>Pay securely</b><p>Check out with Paystack using your card, bank transfer or USSD. Your order number arrives straight away.</p></div>
+<div><b>Delivery fee at checkout</b><p>Choose your area and the delivery fee is added to your total. Payment on delivery isn't available.</p></div>
+<div><b>Worldwide delivery</b><p>Based in Lagos, delivering across Nigeria and abroad. Orders ship once payment is confirmed.</p></div>
 <div><b>Active 24/7</b><p>Questions about sizes or stock? Message the store any time on WhatsApp.</p></div>
 </div>
 </div>
@@ -230,7 +230,7 @@ select::-ms-expand{display:none}
 </style>
 <section class="band news" id="contact">
 <div class="wrap">
-<div><h2>Talk to the store, any time</h2><p>Questions about sizes, stock or delivery? Orders and enquiries go through WhatsApp, 24/7. Follow Instagram for new arrivals.</p></div>
+<div><h2>Talk to the store, any time</h2><p>Questions about sizes, stock or delivery? Message the store on WhatsApp, 24/7. Follow Instagram for new arrivals.</p></div>
 <div class="cl">
 <a href="https://www.instagram.com/hope_s_clothes___/"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>Follow @hope_s_clothes___</span></a>
 <a id="waLink" hidden href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3.5 0-7.2-3.7-7.2-7.2l1.7-.5 1 2z"/></svg><span id="waTxt">WhatsApp</span></a>
@@ -311,12 +311,12 @@ th{background:var(--pink)}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
 <div class="dh"><h2>Your bag</h2><button class="x" id="closeBag" aria-label="Close bag"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="ship">Delivery fee is confirmed by the store when you send your order. Payment before dispatch.</div>
+<div class="ship">Delivery fee is added at checkout based on your area. Secure payment with Paystack.</div>
 <div class="lines" id="lines"></div>
 <div class="df" id="df">
 <div class="row"><span>Items</span><span id="cnt"></span></div>
 <div class="row tot"><span>Subtotal</span><span id="sub"></span></div>
-<button class="btn" id="checkout">Send order on WhatsApp</button>
+<button class="btn" id="checkout">Checkout</button>
 </div>
 </aside>
 <dialog id="qv"></dialog>
@@ -333,6 +333,10 @@ th{background:var(--pink)}
 .msg{min-height:18px;margin:0;color:var(--coral);font-size:14px}.msg a{color:var(--ink);font-weight:700}
 .done2{text-align:center;justify-items:center}.ok2{width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700}
 .wab{background:#25D366;width:100%}.wab:hover{background:#1ebe5b}
+.fld select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background-color:#fff;padding:0 40px 0 12px;font:16px "DM Sans",sans-serif}
+.osum .row{display:flex;justify-content:space-between;font-size:15px}.osum .row.tot{font-size:18px;font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+.pays{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--soft)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--greige);border-top-color:var(--ink);animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 <dialog id="co"></dialog>
 
@@ -352,6 +356,7 @@ body:has(.drawer.on) .wa,body:has(dialog[open]) .wa{opacity:0;pointer-events:non
 
 
 <script src="vendor/supabase.js"></script>
+<script src="vendor/paystack-inline.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 

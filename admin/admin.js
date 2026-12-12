@@ -117,10 +117,10 @@ if(sb)sb.auth.getSession().then(({data})=>{if(data.session)enter()});
 
 /* ---- orders ---- */
 let O=[],oTimer=null,delOrder=null;
-const STATUS=[["new","New"],["confirmed","Confirmed"],["paid","Paid"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
+const STATUS=[["awaiting_payment","Awaiting payment"],["paid","Paid – to ship"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"],["new","New"],["confirmed","Confirmed"]];
 const when=t=>{const d=new Date(t);return d.toLocaleDateString("en-NG",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-NG",{hour:"numeric",minute:"2-digit"})};
-const showTab=w=>{const o=w==="o";$("#tabP").setAttribute("aria-selected",!o);$("#tabO").setAttribute("aria-selected",o);$("#prodView").hidden=o;$("#ordView").hidden=!o;if(o)loadOrders()};
-$("#tabP").onclick=()=>showTab("p");$("#tabO").onclick=()=>showTab("o");
+const showTab=w=>{$("#tabP").setAttribute("aria-selected",w==="p");$("#tabO").setAttribute("aria-selected",w==="o");$("#tabZ").setAttribute("aria-selected",w==="z");$("#prodView").hidden=w!=="p";$("#ordView").hidden=w!=="o";$("#zoneView").hidden=w!=="z";if(w==="o")loadOrders();if(w==="z")loadZones()};
+$("#tabP").onclick=()=>showTab("p");$("#tabO").onclick=()=>showTab("o");$("#tabZ").onclick=()=>showTab("z");
 async function loadOrders(quiet){
 if(!quiet)$("#olist").innerHTML=`<p class="small">Loading orders…</p>`;
 const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(500);
@@ -129,20 +129,22 @@ O=data||[];drawOrders();
 clearTimeout(oTimer);oTimer=setTimeout(()=>{if(!$("#appView").hidden&&!document.hidden)loadOrders(true)},60000);
 }
 function drawOrders(){
-const nNew=O.filter(o=>o.status==="new").length;$("#newBadge").textContent=nNew;$("#newBadge").hidden=!nNew;
+const paidO=O.filter(o=>o.payment_status==="paid");
+const toShip=paidO.filter(o=>o.status==="paid").length;$("#newBadge").textContent=toShip;$("#newBadge").hidden=!toShip;
 const today=new Date();today.setHours(0,0,0,0);const month=new Date(today.getFullYear(),today.getMonth(),1);
-const sold=O.filter(o=>["paid","shipped","delivered"].includes(o.status)&&new Date(o.created_at)>=month).reduce((s,o)=>s+o.subtotal,0);
-$("#oStats").innerHTML=[["New",nNew],["Today",O.filter(o=>new Date(o.created_at)>=today).length],["To ship",O.filter(o=>o.status==="paid").length],["Paid this month",N(sold)]].map(([l,v])=>`<div><b>${esc(v)}</b>${l}</div>`).join("");
+const sold=paidO.filter(o=>new Date(o.paid_at||o.created_at)>=month).reduce((s,o)=>s+(o.paid_amount||o.total||0),0);
+$("#oStats").innerHTML=[["To ship",toShip],["Paid today",paidO.filter(o=>new Date(o.paid_at||o.created_at)>=today).length],["Awaiting payment",O.filter(o=>o.payment_status!=="paid"&&o.status==="awaiting_payment").length],["Paid this month",N(sold)]].map(([l,v])=>`<div><b>${esc(v)}</b>${l}</div>`).join("");
 const f=$("#ofilter").value,q=$("#oq").value.trim().toLowerCase();
-const r=O.filter(o=>(f==="open"?!["delivered","cancelled"].includes(o.status):!f||o.status===f)&&(!q||[o.ref,o.customer_name,o.customer_phone,o.delivery_city].join(" ").toLowerCase().includes(q)));
-$("#olist").innerHTML=!O.length?`<div class="empty"><h3>No orders yet</h3><p class="small">When a customer checks out on the store, the order shows up here.</p></div>`:!r.length?`<div class="empty"><h3>Nothing here</h3><p class="small">Try "All orders".</p></div>`:r.map(o=>{
-const items=Array.isArray(o.items)?o.items:[];
-return `<article class="oc ${o.status==="new"?"new":""}"><div class="oh"><div><h3>${esc(o.ref)}</h3><span class="small">${esc(when(o.created_at))}</span></div><select class="st" data-st="${esc(o.id)}" data-s="${esc(o.status)}" aria-label="Status for ${esc(o.ref)}">${STATUS.map(([v,l])=>`<option value="${v}" ${v===o.status?"selected":""}>${l}</option>`).join("")}</select></div>
-<div class="ocus"><span>${esc(o.customer_name)}</span><a class="wa2" href="https://wa.me/${encodeURIComponent(o.customer_phone)}?text=${encodeURIComponent("Hello "+o.customer_name+", this is HOPEs&Clothes about your order "+o.ref+".")}" target="_blank" rel="noopener">WhatsApp +${esc(o.customer_phone)}</a><span>Deliver to: ${esc(o.delivery_city)}</span></div>
+const r=O.filter(o=>(f==="open"?o.payment_status==="paid"&&!["delivered","cancelled"].includes(o.status):!f||o.status===f)&&(!q||[o.ref,o.customer_name,o.customer_phone,o.customer_email,o.delivery_city].join(" ").toLowerCase().includes(q)));
+$("#olist").innerHTML=!O.length?`<div class="empty"><h3>No orders yet</h3><p class="small">When a customer pays on the store, the order shows up here.</p></div>`:!r.length?`<div class="empty"><h3>Nothing here</h3><p class="small">Paid orders waiting to ship show under "Open orders". Try "All orders".</p></div>`:r.map(o=>{
+const items=Array.isArray(o.items)?o.items:[];const paid=o.payment_status==="paid";
+return `<article class="oc ${paid&&o.status==="paid"?"new":""}"><div class="oh"><div><h3>${esc(o.ref)} <span class="pb ${paid?"y":"n"}">${paid?"Paid":"Not paid"}</span></h3><span class="small">${esc(when(o.created_at))}${paid&&o.paid_at?" · paid "+esc(when(o.paid_at)):""}</span></div><select class="st" data-st="${esc(o.id)}" data-s="${esc(o.status)}" aria-label="Status for ${esc(o.ref)}">${STATUS.filter(([v])=>!["new","confirmed"].includes(v)||v===o.status).map(([v,l])=>`<option value="${v}" ${v===o.status?"selected":""}>${l}</option>`).join("")}</select></div>
+<div class="ocus"><span>${esc(o.customer_name)}</span><a class="wa2" href="https://wa.me/${encodeURIComponent(o.customer_phone)}?text=${encodeURIComponent("Hello "+o.customer_name+", this is HOPEs&Clothes about your order "+o.ref+".")}" target="_blank" rel="noopener">WhatsApp +${esc(o.customer_phone)}</a>${o.customer_email?`<span>${esc(o.customer_email)}</span>`:""}</div>
+<div class="onote"><b>Deliver to${o.zone_name?" ("+esc(o.zone_name)+")":""}:</b> ${esc(o.delivery_city)}</div>
 <div class="oit">${items.map(i=>`<div>${i.image?`<img src="${pubUrl(i.image)}" alt="" loading="lazy">`:`<span class="ni"></span>`}<span><b>${esc(i.name)}</b><br><span class="small">${esc([i.colour,"Size "+i.size,"× "+i.qty].filter(Boolean).join(" · "))}</span></span><span>${N((+i.price||0)*(+i.qty||0))}</span></div>`).join("")}</div>
 ${o.note?`<div class="onote"><b>Customer note:</b> ${esc(o.note)}</div>`:""}
-<textarea data-an="${esc(o.id)}" maxlength="500" placeholder="Private note (delivery fee, tracking number…)">${esc(o.admin_note)}</textarea>
-<div class="of"><b>${N(o.subtotal)} <span class="small">+ delivery</span></b><button class="odel" data-od="${esc(o.id)}">Delete</button></div></article>`}).join("");
+<textarea data-an="${esc(o.id)}" maxlength="500" placeholder="Private note (tracking number, courier…)">${esc(o.admin_note)}</textarea>
+<div class="of"><span><b>${N(o.total||o.subtotal)}</b> <span class="small">${o.total?`items ${N(o.subtotal)} + delivery ${N(o.delivery_fee)}`:"+ delivery"}</span></span><button class="odel" data-od="${esc(o.id)}">Delete</button></div></article>`}).join("");
 }
 $("#oq").oninput=drawOrders;$("#ofilter").onchange=drawOrders;$("#oRefresh").onclick=()=>loadOrders();
 $("#olist").addEventListener("change",async e=>{const s=e.target.closest("[data-st]");if(!s)return;const o=O.find(x=>x.id===s.dataset.st);const prev=o.status;s.disabled=true;
@@ -153,6 +155,28 @@ const {error}=await sb.from("orders").update({admin_note:v}).eq("id",o.id);if(er
 $("#olist").addEventListener("click",e=>{const b=e.target.closest("[data-od]");if(!b)return;delOrder=b.dataset.od;const o=O.find(x=>x.id===delOrder);$("#ocfT").textContent=o?`${o.ref} · ${o.customer_name}`:"";$("#ocfMsg").textContent="";$("#ocf").showModal()});
 $("#ocfYes").onclick=async()=>{$("#ocfYes").disabled=true;const {error}=await sb.from("orders").delete().eq("id",delOrder);$("#ocfYes").disabled=false;if(error){$("#ocfMsg").textContent=friendly(error);return}O=O.filter(o=>o.id!==delOrder);$("#ocf").close();drawOrders();toast("Order deleted")};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#appView").hidden)loadOrders(true)});
+
+/* ---- delivery fees ---- */
+let Z=[];
+async function loadZones(){
+$("#zlist").innerHTML=`<p class="small">Loading…</p>`;
+const {data,error}=await sb.from("delivery_zones").select("*").order("sort");
+if(error){$("#zlist").innerHTML=`<p class="msg">${esc(friendly(error))}</p>`;return}
+Z=data||[];drawZones();
+}
+function drawZones(){
+$("#zlist").innerHTML=Z.map(z=>`<div class="zr" data-z="${esc(z.id)}"><input class="zn" value="${esc(z.name)}" maxlength="60" aria-label="Area name"><label class="zf">₦<input class="zfee" type="number" min="0" step="100" inputmode="numeric" value="${+z.fee||0}" aria-label="Fee for ${esc(z.name)}"></label><label class="za"><input type="checkbox" class="zact" ${z.active?"checked":""}> Show</label><button class="zs">Save</button><button class="zd" aria-label="Delete ${esc(z.name)}">Delete</button></div>`).join("")||`<p class="small">No delivery areas yet.</p>`;
+}
+$("#zlist").addEventListener("click",async e=>{const row=e.target.closest("[data-z]");if(!row)return;const id=row.dataset.z;
+if(e.target.closest(".zs")){const name=row.querySelector(".zn").value.trim(),fee=Math.round(+row.querySelector(".zfee").value),active=row.querySelector(".zact").checked;
+if(name.length<2||!(fee>=0)){toast("Enter a name and a fee");return}
+const {error}=await sb.from("delivery_zones").update({name,fee,active}).eq("id",id);toast(error?"Couldn't save: "+friendly(error):"Delivery fee saved");if(!error)loadZones()}
+if(e.target.closest(".zd")){const {error}=await sb.from("delivery_zones").delete().eq("id",id);toast(error?"Couldn't delete: "+friendly(error):"Area deleted");if(!error)loadZones()}});
+$("#zAdd").onclick=async()=>{const name=$("#zName").value.trim(),fee=Math.round(+$("#zFee").value);
+if(name.length<2||!(fee>=0)){toast("Enter a name and a fee");return}
+const id=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"area")+"-"+Math.random().toString(36).slice(2,6);
+const {error}=await sb.from("delivery_zones").insert({id,name,fee,sort:(Z.length?Math.max(...Z.map(z=>z.sort||0)):0)+1});
+if(error){toast("Couldn't add: "+friendly(error));return}$("#zName").value="";$("#zFee").value="";toast("Area added");loadZones()};
 /* Sign out automatically after 30 minutes without activity */
 let idleT;const IDLE=30*60*1000;
 const bump=()=>{clearTimeout(idleT);idleT=setTimeout(async()=>{if(sb&&!$("#appView").hidden){await sb.auth.signOut();alertIdle()}},IDLE)};
