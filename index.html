@@ -48,7 +48,7 @@ button{cursor:pointer}
 .promo div{display:inline-flex;gap:48px;padding:9px 0;animation:tick 32s linear infinite;padding-left:100%}
 @keyframes tick{to{transform:translateX(-100%)}}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:clamp(10px,2vw,28px);padding:10px max(5vw,16px);max-width:1340px;margin-inline:auto;flex-wrap:wrap}
+.hd{display:flex;align-items:center;gap:clamp(10px,2vw,28px);padding:10px clamp(16px,3vw,48px);flex-wrap:wrap}
 .logo{font-family:"Jost",sans-serif;font-size:28px;color:var(--berry);text-decoration:none;line-height:1;white-space:nowrap}
 .logo i{font-style:normal;color:var(--gold)}
 nav{display:flex;gap:20px;font-weight:500}
@@ -61,7 +61,7 @@ nav a:hover{border-color:var(--berry)}
 .ib{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink)}
 .ib b{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--coral);color:#fff;font-size:12px;display:grid;place-items:center}
 .ib b:empty{display:none}
-@media(min-width:861px){.hd{flex-wrap:nowrap}.srch{min-width:120px}}
+@media(min-width:861px){.hd{flex-wrap:nowrap}.srch{min-width:120px;margin-left:auto}.icons{margin-left:0}}
 @media(min-width:861px) and (max-width:1100px){nav{gap:14px;font-size:15px}.logo{font-size:24px}}
 @media(max-width:860px){nav{order:4;flex-basis:100%;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px}nav a:hover{border-color:var(--ink)}.srch{order:3;max-width:none;flex-basis:100%}html{scroll-padding-top:170px}}
 </style>
