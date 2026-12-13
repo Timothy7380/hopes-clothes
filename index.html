@@ -61,7 +61,8 @@ nav a:hover{border-color:var(--berry)}
 .ib{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink)}
 .ib b{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--coral);color:#fff;font-size:12px;display:grid;place-items:center}
 .ib b:empty{display:none}
-@media(min-width:861px){.hd{flex-wrap:nowrap}.srch{min-width:120px;margin-left:auto}.icons{margin-left:0}}
+.rt{display:contents}
+@media(min-width:861px){.hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.logo{justify-self:start}.rt{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,20px);min-width:0}.srch{min-width:0;margin-left:0;max-width:300px}.icons{margin-left:0;flex:none}}
 @media(min-width:861px) and (max-width:1100px){nav{gap:14px;font-size:15px}.logo{font-size:24px}}
 @media(max-width:860px){nav{order:4;flex-basis:100%;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px}nav a:hover{border-color:var(--ink)}.srch{order:3;max-width:none;flex-basis:100%}html{scroll-padding-top:170px}}
 </style>
@@ -70,10 +71,12 @@ nav a:hover{border-color:var(--berry)}
 <div class="hd">
 <a class="logo" href="#top">HOPEs<i>&amp;</i>Clothes</a>
 <nav aria-label="Main"><a href="#shop" data-nav="All">Shop all</a><a href="#cats">Categories</a><a href="#shop" data-nav="Jeans">Jeans</a><a href="#shop" data-nav="Sale">Sale</a><a href="#contact">Contact</a></nav>
+<div class="rt">
 <label class="srch"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search jeans, tops, shoes…" aria-label="Search products"></label>
 <div class="icons">
 <button class="ib" id="wishBtn" aria-label="Saved items"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b id="wc"></b></button>
 <button class="ib" id="bagBtn" aria-label="Shopping bag"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bc"></b></button>
+</div>
 </div>
 </div>
 </header>
